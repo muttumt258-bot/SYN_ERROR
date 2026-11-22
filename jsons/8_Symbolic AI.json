@@ -1,0 +1,1461 @@
+{
+    "chunks": [
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 0.0,
+            "end": 5.96,
+            "text": " Back in 1959, three AI pioneers set out to build a computer program that simulated how"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 5.96,
+            "end": 8.28,
+            "text": " a human thinks to solve problems."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 8.28,
+            "end": 13.52,
+            "text": " Alan Newell was a psychologist who was interested in simulating how humans think, and Herbert"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 13.52,
+            "end": 18.44,
+            "text": " Simon was an economist who later won the Nobel Prize for showing that humans aren't all"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 18.44,
+            "end": 19.84,
+            "text": " that good at thinking."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 19.84,
+            "end": 23.56,
+            "text": " They teamed up with Cliff Shaw, who was a programmer at the Rand Corporation, to build"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 23.56,
+            "end": 26.3,
+            "text": " a program called the General Problem Solver."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 26.3,
+            "end": 30.44,
+            "text": " To keep things simple, Newell, Simon, and Shaw decided it was best to think about the"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 30.44,
+            "end": 34.56,
+            "text": " content of a problem separately from the problem-solving technique."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 34.56,
+            "end": 37.04,
+            "text": " And that's a really important insight."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 37.04,
+            "end": 41.2,
+            "text": " For example, my brain would use the same basic reasoning strategies to plan the best route"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 41.2,
+            "end": 46.68,
+            "text": " to work, school, or wherever I need to go, no matter where I start."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 46.68,
+            "end": 50.2,
+            "text": " Computers are logical machines that use math to do calculations."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 50.2,
+            "end": 55.64,
+            "text": " So logic was an obvious choice for the General Problem Solver's problem-solving technique."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 55.980000000000004,
+            "end": 59.14,
+            "text": " Representing the problem itself was less straightforward."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 59.14,
+            "end": 62.3,
+            "text": " But Newell, Simon, and Shaw wanted to simulate humans."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 62.3,
+            "end": 66.26,
+            "text": " And human brains are really good at recognizing objects in the world around us."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 66.26,
+            "end": 71.26,
+            "text": " So in a computer program, they represented real-world objects as symbols."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 71.26,
+            "end": 76.62,
+            "text": " That's where the term symbolic AI comes from, and it's how certain AI systems make decisions,"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 76.62,
+            "end": 79.58,
+            "text": " generate plans, and appear to\u2026 think."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 79.58,
+            "end": 88.52,
+            "text": " INTRO"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 88.52,
+            "end": 91.88,
+            "text": " Hey, I'm Jabril, and welcome to Crash Course AI."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 91.88,
+            "end": 95.66,
+            "text": " If you've ever applied for a credit card, purchased auto insurance, or played a computer"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 95.66,
+            "end": 100.56,
+            "text": " game newer than something like Pac-Man, then you've interacted with an AI system that"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 100.56,
+            "end": 102.48,
+            "text": " uses symbolic AI."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 102.48,
+            "end": 107.32,
+            "text": " Modern neural networks train a model on lots of data and predict answers using best guesses"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 107.32,
+            "end": 109.03999999999999,
+            "text": " and probabilities."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 109.04,
+            "end": 115.26,
+            "text": " But symbolic AI, or good old-fashioned AI as it's sometimes called, is hugely different."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 115.26,
+            "end": 120.14,
+            "text": " Symbolic AI requires no training, no mass amounts of data, and no guesswork."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 120.14,
+            "end": 125.14000000000001,
+            "text": " It represents problems using symbols, and then uses logic to search for solutions."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 125.14000000000001,
+            "end": 131.32,
+            "text": " So all we have to do is represent the entire universe we care about as symbols in a computer."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 131.32,
+            "end": 132.32,
+            "text": " No big deal."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 132.32,
+            "end": 137.10000000000002,
+            "text": " To recap, logic is our problem-solving technique, and symbols are how we're going to represent"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 137.1,
+            "end": 139.14,
+            "text": " the problem in a computer."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 139.14,
+            "end": 141.7,
+            "text": " Now symbols can be anything in the universe."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 141.7,
+            "end": 147.54,
+            "text": " Numbers, letters, words, bagels, donuts, toasters, John Green-bots, or Jabrils."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 147.54,
+            "end": 152.45999999999998,
+            "text": " One way we can visualize this is by writing symbols surrounded by parentheses, like donut"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 152.45999999999998,
+            "end": 153.54,
+            "text": " or Jabril."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 153.54,
+            "end": 158.06,
+            "text": " A relation can be an adjective that describes a symbol, and we write it in front of the"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 158.06,
+            "end": 159.98,
+            "text": " symbol that's in parentheses."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 159.98,
+            "end": 164.82,
+            "text": " So for example, if we wanted to represent a chocolate donut, we can write that as chocolate"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 164.82,
+            "end": 166.14,
+            "text": " donut."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 166.17999999999998,
+            "end": 170.26,
+            "text": " Relations can also be verbs that describe how symbols interact with other symbols."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 170.26,
+            "end": 175.89999999999998,
+            "text": " So for example, I can eat a donut, which we will write as eat Jabril donut, because the"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 175.89999999999998,
+            "end": 179.44,
+            "text": " relation describes how one symbol is related to the other."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 179.44,
+            "end": 184.45999999999998,
+            "text": " Or we can represent John Green-bot's relation to me using sidekick John Green-bot Jabril."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 184.45999999999998,
+            "end": 188.57999999999998,
+            "text": " A symbol can be a part of lots of relations, depending on what we want our AI system to"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 188.57999999999998,
+            "end": 189.57999999999998,
+            "text": " do."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 189.57999999999998,
+            "end": 195.22,
+            "text": " So we can write others like is John Green-bot robot, or where's John Green-bot polo."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 195.3,
+            "end": 200.26,
+            "text": " All of our examples in this video will include a max of two symbols for simplicity, but you"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 200.26,
+            "end": 203.3,
+            "text": " can have any number of symbols described by one relation."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 203.3,
+            "end": 207.7,
+            "text": " A simple way to remember the difference between symbols and relations is to think of symbols"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 207.7,
+            "end": 213.78,
+            "text": " as nouns, and relations as adjectives or verbs that describe how symbols play nicely together."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 213.78,
+            "end": 217.92,
+            "text": " This way of thinking about symbols and their relations lets us capture pieces of our universe"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 217.92,
+            "end": 220.7,
+            "text": " in a way that computers can understand."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 220.7,
+            "end": 224.86,
+            "text": " And then, they can use their superior logic powers to help us solve problems."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 225.5,
+            "end": 229.54000000000002,
+            "text": " The collection of all true things about our universe is called a knowledge base."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 229.54000000000002,
+            "end": 234.18,
+            "text": " And we can use logic to carefully examine our knowledge bases in order to answer questions"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 234.18,
+            "end": 236.86,
+            "text": " and discover new things with AI."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 236.86,
+            "end": 239.58,
+            "text": " This is basically how Siri works."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 239.58,
+            "end": 242.4,
+            "text": " Siri maintains a huge knowledge base of symbols."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 242.4,
+            "end": 247.46,
+            "text": " So when we ask her a question, she recognizes the nouns and verbs, turns the nouns into"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 247.46,
+            "end": 252.70000000000002,
+            "text": " symbols and verbs into relations, and then looks for them in the knowledge base."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 253.01999999999998,
+            "end": 257.53999999999996,
+            "text": " Let's try an example of converting a sentence into symbols and relations, and then using"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 257.53999999999996,
+            "end": 259.38,
+            "text": " logic to answer questions."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 259.38,
+            "end": 262.7,
+            "text": " Let's say John Green-bot drives a smelly old car."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 262.7,
+            "end": 267.53999999999996,
+            "text": " I could represent this statement in a computer with symbols John Green-bot and car, and then"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 267.53999999999996,
+            "end": 270.64,
+            "text": " the relations drives smelly and old."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 270.64,
+            "end": 276.09999999999997,
+            "text": " Using logical connectives like AND and OR, we can combine these symbols to make sentences"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 276.09999999999997,
+            "end": 277.98,
+            "text": " called propositions."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 277.98,
+            "end": 281.78,
+            "text": " And then, we can use a computer to figure out whether these propositions are true or"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 281.78,
+            "end": 287.58,
+            "text": " not using the rules of propositional logic and a tool called a truth table."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 287.58,
+            "end": 292.21999999999997,
+            "text": " Propositional logic is basically a fancy name for Boolean logic, which we covered in episode"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 292.21999999999997,
+            "end": 294.73999999999995,
+            "text": " 3 of Crash Course Computer Science."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 294.73999999999995,
+            "end": 297.9,
+            "text": " And the truth table helps us decide what's true and what's not."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 297.9,
+            "end": 303.05999999999995,
+            "text": " So, in this example, if the car is actually smelly and actually old, and if John Green-bot"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 303.05999999999995,
+            "end": 309.46,
+            "text": " actually drives the car, then the proposition, smelly car AND old car AND John Green-bot"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 309.46,
+            "end": 311.32,
+            "text": " drives the car, is true."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 311.36,
+            "end": 314.59999999999997,
+            "text": " We can understand that sort of logic with our brains."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 314.59999999999997,
+            "end": 318.56,
+            "text": " If all three things are true, then the whole proposition is true."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 318.56,
+            "end": 322.04,
+            "text": " But for an AI to understand that, it needs to use some math."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 322.04,
+            "end": 327.32,
+            "text": " With a computer, we can think of a false relation as zero, and true relations as any number"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 327.32,
+            "end": 329.14,
+            "text": " that's not zero."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 329.14,
+            "end": 333.88,
+            "text": " We can also think of ANDs as multiplication, and ORs as addition."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 333.88,
+            "end": 338.56,
+            "text": " But let's look at what's happening to the math if the car is not actually old."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 338.56,
+            "end": 342.72,
+            "text": " Again, our brains might be able to jump to the conclusion, if one of the three things"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 342.72,
+            "end": 346.24,
+            "text": " isn't true, then the whole proposition must be false."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 346.24,
+            "end": 351.38,
+            "text": " But to do the math like an AI would, we can translate this proposition as true times false"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 351.38,
+            "end": 355.64,
+            "text": " times true, which is 1 times 0 times 1."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 355.64,
+            "end": 359.2,
+            "text": " That equals zero, which means the whole proposition is false."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 359.2,
+            "end": 364.2,
+            "text": " So that's the basics of how to solve propositions that involve AND."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 364.2,
+            "end": 369.47999999999996,
+            "text": " But what if we want to know if John-Green-bot drives a car, and that the car is either smelly"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 369.47999999999996,
+            "end": 370.68,
+            "text": " or old?"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 370.68,
+            "end": 374.44,
+            "text": " Like I mentioned earlier, OR can be translated as addition."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 374.44,
+            "end": 378.52,
+            "text": " So using our math rules, we can fill out this new, bigger truth table."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 378.52,
+            "end": 383.59999999999997,
+            "text": " The proposition we're dealing with now is smelly car or old car, and John-Green-bot"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 383.59999999999997,
+            "end": 385.15999999999997,
+            "text": " drives the car."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 385.15999999999997,
+            "end": 389.0,
+            "text": " For the first row, this translates as true plus true."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 389.0,
+            "end": 395.08,
+            "text": " Then that result times true, which we calculate as 1 plus 1 times 1."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 395.08,
+            "end": 400.44,
+            "text": " That equals 2 times 1, which is 2, which means the whole proposition is true."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 400.44,
+            "end": 403.72,
+            "text": " Remember, any answer that isn't zero is true."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 403.72,
+            "end": 407.8,
+            "text": " The second row translates as true plus false."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 407.8,
+            "end": 413.6,
+            "text": " Then that result times true, which we calculate as 1 plus 0 times 1."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 413.6,
+            "end": 419.92,
+            "text": " That equals 1 times 1, which is 1, which means the whole proposition is true again."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 419.92,
+            "end": 423.24,
+            "text": " And we can fill out the rest of the truth table the same way."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 423.24,
+            "end": 428.52000000000004,
+            "text": " Another logical connective besides AND and OR is NOT, which switches true things to false"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 428.52000000000004,
+            "end": 430.8,
+            "text": " and false things to true."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 430.8,
+            "end": 435.62,
+            "text": " And there are a handful of other logical connectives that are based on ANDs, ORs, and NOTs."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 435.62,
+            "end": 441.16,
+            "text": " One of the most important ones is called implication, which connects two different propositions."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 441.24,
+            "end": 446.56,
+            "text": " Basically, what it means is that if the left proposition is true, then the right proposition"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 446.56,
+            "end": 448.8,
+            "text": " must also be true."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 448.8,
+            "end": 451.18,
+            "text": " Implications are also called if-then statements."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 451.18,
+            "end": 455.0,
+            "text": " We make thousands of tiny if-then decisions every hour."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 455.0,
+            "end": 458.88,
+            "text": " Like for example, if tired, then take nap."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 458.88,
+            "end": 461.88,
+            "text": " Or if hungry, then eat snacks."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 461.88,
+            "end": 467.28000000000003,
+            "text": " And modern symbolic AI systems can simulate billions of if-then statements every second."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 467.28000000000003,
+            "end": 470.68,
+            "text": " To understand implications, how about we use a new example."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 470.68,
+            "end": 473.72,
+            "text": " If I'm cold, then I wear a jacket."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 473.72,
+            "end": 478.6,
+            "text": " This is saying that if I'm definitely cold, then I must be wearing my jacket."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 478.6,
+            "end": 481.40000000000003,
+            "text": " But if I'm not cold, I can wear whatever I want."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 481.40000000000003,
+            "end": 486.8,
+            "text": " So if cold is true and jacket is true, both sides of the implication are true."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 486.8,
+            "end": 490.96000000000004,
+            "text": " Even if I'm not cold and I wear my jacket, then the statement still holds up."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 490.96000000000004,
+            "end": 493.68,
+            "text": " Same if I'm not cold and I decide to not wear my jacket."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 493.68,
+            "end": 496.44,
+            "text": " I can do whatever I want since I'm not cold."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 496.44,
+            "end": 500.92,
+            "text": " But if I am cold and I decide not to wear my jacket, then the statement no longer works."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 500.92,
+            "end": 502.8,
+            "text": " The implication is false."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 502.8,
+            "end": 508.76,
+            "text": " Simply put, an implication is true if the then side is true, or the if side is false."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 508.76,
+            "end": 513.1,
+            "text": " Using the basic rules of propositional logic, we can start building a knowledge base of"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 513.1,
+            "end": 516.8,
+            "text": " all the propositions that are true about our universe."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 516.8,
+            "end": 521.44,
+            "text": " After that knowledge base is built, we can use symbolic AI to answer questions and discover"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 521.44,
+            "end": 522.44,
+            "text": " new things."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 522.44,
+            "end": 526.32,
+            "text": " So, for example, if I were to help John Greenblatt start building a knowledge base, I'd tell"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 526.32,
+            "end": 528.2800000000001,
+            "text": " him a bunch of true propositions."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 528.2800000000001,
+            "end": 530.2800000000001,
+            "text": " Oh John Greenblatt."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 530.2800000000001,
+            "end": 537.5200000000001,
+            "text": " Alright, you ready John Greenblatt?"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 537.5200000000001,
+            "end": 539.5200000000001,
+            "text": " So Jabril is person."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 539.5200000000001,
+            "end": 542.2,
+            "text": " John Greenblatt is machine."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 542.2,
+            "end": 544.12,
+            "text": " Car is machine."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 544.12,
+            "end": 545.6,
+            "text": " Car is old."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 545.6,
+            "end": 547.24,
+            "text": " Car is smelly."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 547.24,
+            "end": 549.7600000000001,
+            "text": " John Greenblatt is not person."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 549.7600000000001,
+            "end": 551.48,
+            "text": " Jabril isn't machine."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 551.48,
+            "end": 553.24,
+            "text": " Toaster is machine."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 553.24,
+            "end": 559.8,
+            "text": " You getting all this John Greenblatt?"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 559.8,
+            "end": 563.88,
+            "text": " Clearly at this pace, John Greenblatt would never be able to build a knowledge base with"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 563.88,
+            "end": 567.84,
+            "text": " all the possible relations and symbols that exist in the universe."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 567.84,
+            "end": 569.4,
+            "text": " There are just too many."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 569.4,
+            "end": 572.84,
+            "text": " Fortunately, computers are really good at solving logic problems."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 572.84,
+            "end": 577.52,
+            "text": " So if we populate a knowledge base with some propositions, then we can use a program to"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 577.52,
+            "end": 582.92,
+            "text": " find new propositions that fit with the logic of the knowledge base without humans telling"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 582.92,
+            "end": 584.76,
+            "text": " it every single one."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 584.76,
+            "end": 588.56,
+            "text": " This process of coming up with new propositions and checking whether they fit with the logic"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 588.56,
+            "end": 591.36,
+            "text": " of a knowledge base is called inference."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 591.36,
+            "end": 595.74,
+            "text": " For example, the knowledge base of a grocery store might have a proposition that sandwich"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 595.74,
+            "end": 601.92,
+            "text": " implies between meat bread, or if sandwich, then between meat bread."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 601.92,
+            "end": 606.28,
+            "text": " Meat and bread are the symbols, and between is the relation that defines them."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 606.28,
+            "end": 612.8,
+            "text": " So basically, this proposition is defining a sandwich as a symbol with meat between bread."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 613.3199999999999,
+            "end": 616.0799999999999,
+            "text": " There might be other rules in the grocery knowledge base."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 616.0799999999999,
+            "end": 622.3599999999999,
+            "text": " Like for example, a hot dog also implies between meat bread, or if hot dog, then between meat"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 622.3599999999999,
+            "end": 623.3599999999999,
+            "text": " bread."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 623.3599999999999,
+            "end": 628.64,
+            "text": " Now, if the grocery store is having a sale on sandwiches, should the hot dogs also be"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 628.64,
+            "end": 629.64,
+            "text": " on sale?"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 629.64,
+            "end": 634.8,
+            "text": " Well, with inference, the grocery store AI system can apply the following logic."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 634.8,
+            "end": 640.0799999999999,
+            "text": " Because sandwiches and hot dogs are both symbols that imply meat between bread, then hot dogs"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 640.08,
+            "end": 644.4000000000001,
+            "text": " are inferred to be sandwiches, and the discount applies."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 644.4000000000001,
+            "end": 648.12,
+            "text": " Over the years, we've created knowledge bases for grocery stores, banks, insurance"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 648.12,
+            "end": 652.0400000000001,
+            "text": " companies, and other industries to make important decisions."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 652.0400000000001,
+            "end": 657.0600000000001,
+            "text": " These AI systems are called expert systems because they basically replace an expert like"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 657.0600000000001,
+            "end": 660.0,
+            "text": " an insurance agent or a loan officer."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 660.0,
+            "end": 663.96,
+            "text": " Symbolic AI expert systems have some advantages over other types of AI that we've talked"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 663.96,
+            "end": 665.76,
+            "text": " about, like neural networks."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 665.84,
+            "end": 671.36,
+            "text": " First, a human expert can easily define and redefine the propositional logic in an expert"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 671.36,
+            "end": 672.36,
+            "text": " system."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 672.36,
+            "end": 676.24,
+            "text": " If a bank wants to give out more loans, for example, they can change the propositions"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 676.24,
+            "end": 680.52,
+            "text": " involving credit score or account balance rules in their AI knowledge base."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 680.52,
+            "end": 685.2,
+            "text": " If a grocery store decides they don't want to discount hot dogs during the sandwich sale,"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 685.2,
+            "end": 688.76,
+            "text": " then they might redefine what it means to be a sandwich or a hot dog."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 688.76,
+            "end": 693.3199999999999,
+            "text": " Hey Siri, is a hot dog a sandwich?"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 693.32,
+            "end": 694.88,
+            "text": " Of course not, Jabril."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 694.88,
+            "end": 697.4000000000001,
+            "text": " Do not waste my time with foolish questions."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 697.4000000000001,
+            "end": 703.08,
+            "text": " Second, expert systems can make conclusions based on logic and reason, not just trial"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 703.08,
+            "end": 705.2,
+            "text": " and error guesses like a neural network."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 705.2,
+            "end": 710.24,
+            "text": " And third, an expert system can explain its decisions by showing which parts were evaluated"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 710.24,
+            "end": 712.2,
+            "text": " as true or false."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 712.2,
+            "end": 717.8000000000001,
+            "text": " A symbolic AI can show a doctor why it chose one diagnosis over another, or explain why"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 717.8000000000001,
+            "end": 719.5400000000001,
+            "text": " an auto loan was denied."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 719.5400000000001,
+            "end": 722.84,
+            "text": " The hidden layers of a neural network just can't do that."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 722.84,
+            "end": 724.1600000000001,
+            "text": " At least, not yet."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 724.1600000000001,
+            "end": 728.5600000000001,
+            "text": " This so-called good old-fashioned AI has been really helpful in situations where the rules"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 728.5600000000001,
+            "end": 733.76,
+            "text": " are obvious and can be explicitly entered as symbols into a knowledge base."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 733.76,
+            "end": 736.72,
+            "text": " But this isn't always as easy as it sounds."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 736.72,
+            "end": 741.2800000000001,
+            "text": " How would you describe a hand-drawn number 2 as a symbol in a numbered knowledge base?"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 741.2800000000001,
+            "end": 742.84,
+            "text": " It's not that easy."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 742.84,
+            "end": 745.96,
+            "text": " Plus, lots of scenarios are not just true or false."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 745.96,
+            "end": 748.22,
+            "text": " The real world is fuzzy and uncertain."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 748.22,
+            "end": 752.4000000000001,
+            "text": " As we grow up, our brains learn intuition about these fuzzy things, and this kind of"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 752.4,
+            "end": 758.16,
+            "text": " human intuition is difficult, or maybe even impossible, to program with symbols and propositional"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 758.16,
+            "end": 759.16,
+            "text": " logic."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 759.16,
+            "end": 762.48,
+            "text": " Finally, the universe is more than just a collection of symbols."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 762.48,
+            "end": 768.4599999999999,
+            "text": " The universe has time, and over time, facts change and actions have consequences."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 768.4599999999999,
+            "end": 773.4,
+            "text": " So next time, we'll talk about these actions and consequences, and how robots use symbolic"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 773.4,
+            "end": 776.88,
+            "text": " AI to plan out their jobs and interact with the world."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 776.88,
+            "end": 781.84,
+            "text": " Until then, I'm going to finish this sandwich."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 781.84,
+            "end": 786.0400000000001,
+            "text": " Crash Course AI is produced in association with PBS Digital Studios."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 786.0400000000001,
+            "end": 789.6,
+            "text": " If you want to help keep Crash Course free for everyone, forever, you can join our community"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 789.6,
+            "end": 790.6,
+            "text": " on Patreon."
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 790.6,
+            "end": 795.6800000000001,
+            "text": " And if you want to learn more about propositional logic, check out this video from Crash Course"
+        },
+        {
+            "number": "8",
+            "title": "Symbolic AI",
+            "start": 795.6800000000001,
+            "end": 796.6800000000001,
+            "text": " Computer Science."
+        }
+    ],
+    "text": " Back in 1959, three AI pioneers set out to build a computer program that simulated how a human thinks to solve problems. Alan Newell was a psychologist who was interested in simulating how humans think, and Herbert Simon was an economist who later won the Nobel Prize for showing that humans aren't all that good at thinking. They teamed up with Cliff Shaw, who was a programmer at the Rand Corporation, to build a program called the General Problem Solver. To keep things simple, Newell, Simon, and Shaw decided it was best to think about the content of a problem separately from the problem-solving technique. And that's a really important insight. For example, my brain would use the same basic reasoning strategies to plan the best route to work, school, or wherever I need to go, no matter where I start. Computers are logical machines that use math to do calculations. So logic was an obvious choice for the General Problem Solver's problem-solving technique. Representing the problem itself was less straightforward. But Newell, Simon, and Shaw wanted to simulate humans. And human brains are really good at recognizing objects in the world around us. So in a computer program, they represented real-world objects as symbols. That's where the term symbolic AI comes from, and it's how certain AI systems make decisions, generate plans, and appear to\u2026 think. INTRO Hey, I'm Jabril, and welcome to Crash Course AI. If you've ever applied for a credit card, purchased auto insurance, or played a computer game newer than something like Pac-Man, then you've interacted with an AI system that uses symbolic AI. Modern neural networks train a model on lots of data and predict answers using best guesses and probabilities. But symbolic AI, or good old-fashioned AI as it's sometimes called, is hugely different. Symbolic AI requires no training, no mass amounts of data, and no guesswork. It represents problems using symbols, and then uses logic to search for solutions. So all we have to do is represent the entire universe we care about as symbols in a computer. No big deal. To recap, logic is our problem-solving technique, and symbols are how we're going to represent the problem in a computer. Now symbols can be anything in the universe. Numbers, letters, words, bagels, donuts, toasters, John Green-bots, or Jabrils. One way we can visualize this is by writing symbols surrounded by parentheses, like donut or Jabril. A relation can be an adjective that describes a symbol, and we write it in front of the symbol that's in parentheses. So for example, if we wanted to represent a chocolate donut, we can write that as chocolate donut. Relations can also be verbs that describe how symbols interact with other symbols. So for example, I can eat a donut, which we will write as eat Jabril donut, because the relation describes how one symbol is related to the other. Or we can represent John Green-bot's relation to me using sidekick John Green-bot Jabril. A symbol can be a part of lots of relations, depending on what we want our AI system to do. So we can write others like is John Green-bot robot, or where's John Green-bot polo. All of our examples in this video will include a max of two symbols for simplicity, but you can have any number of symbols described by one relation. A simple way to remember the difference between symbols and relations is to think of symbols as nouns, and relations as adjectives or verbs that describe how symbols play nicely together. This way of thinking about symbols and their relations lets us capture pieces of our universe in a way that computers can understand. And then, they can use their superior logic powers to help us solve problems. The collection of all true things about our universe is called a knowledge base. And we can use logic to carefully examine our knowledge bases in order to answer questions and discover new things with AI. This is basically how Siri works. Siri maintains a huge knowledge base of symbols. So when we ask her a question, she recognizes the nouns and verbs, turns the nouns into symbols and verbs into relations, and then looks for them in the knowledge base. Let's try an example of converting a sentence into symbols and relations, and then using logic to answer questions. Let's say John Green-bot drives a smelly old car. I could represent this statement in a computer with symbols John Green-bot and car, and then the relations drives smelly and old. Using logical connectives like AND and OR, we can combine these symbols to make sentences called propositions. And then, we can use a computer to figure out whether these propositions are true or not using the rules of propositional logic and a tool called a truth table. Propositional logic is basically a fancy name for Boolean logic, which we covered in episode 3 of Crash Course Computer Science. And the truth table helps us decide what's true and what's not. So, in this example, if the car is actually smelly and actually old, and if John Green-bot actually drives the car, then the proposition, smelly car AND old car AND John Green-bot drives the car, is true. We can understand that sort of logic with our brains. If all three things are true, then the whole proposition is true. But for an AI to understand that, it needs to use some math. With a computer, we can think of a false relation as zero, and true relations as any number that's not zero. We can also think of ANDs as multiplication, and ORs as addition. But let's look at what's happening to the math if the car is not actually old. Again, our brains might be able to jump to the conclusion, if one of the three things isn't true, then the whole proposition must be false. But to do the math like an AI would, we can translate this proposition as true times false times true, which is 1 times 0 times 1. That equals zero, which means the whole proposition is false. So that's the basics of how to solve propositions that involve AND. But what if we want to know if John-Green-bot drives a car, and that the car is either smelly or old? Like I mentioned earlier, OR can be translated as addition. So using our math rules, we can fill out this new, bigger truth table. The proposition we're dealing with now is smelly car or old car, and John-Green-bot drives the car. For the first row, this translates as true plus true. Then that result times true, which we calculate as 1 plus 1 times 1. That equals 2 times 1, which is 2, which means the whole proposition is true. Remember, any answer that isn't zero is true. The second row translates as true plus false. Then that result times true, which we calculate as 1 plus 0 times 1. That equals 1 times 1, which is 1, which means the whole proposition is true again. And we can fill out the rest of the truth table the same way. Another logical connective besides AND and OR is NOT, which switches true things to false and false things to true. And there are a handful of other logical connectives that are based on ANDs, ORs, and NOTs. One of the most important ones is called implication, which connects two different propositions. Basically, what it means is that if the left proposition is true, then the right proposition must also be true. Implications are also called if-then statements. We make thousands of tiny if-then decisions every hour. Like for example, if tired, then take nap. Or if hungry, then eat snacks. And modern symbolic AI systems can simulate billions of if-then statements every second. To understand implications, how about we use a new example. If I'm cold, then I wear a jacket. This is saying that if I'm definitely cold, then I must be wearing my jacket. But if I'm not cold, I can wear whatever I want. So if cold is true and jacket is true, both sides of the implication are true. Even if I'm not cold and I wear my jacket, then the statement still holds up. Same if I'm not cold and I decide to not wear my jacket. I can do whatever I want since I'm not cold. But if I am cold and I decide not to wear my jacket, then the statement no longer works. The implication is false. Simply put, an implication is true if the then side is true, or the if side is false. Using the basic rules of propositional logic, we can start building a knowledge base of all the propositions that are true about our universe. After that knowledge base is built, we can use symbolic AI to answer questions and discover new things. So, for example, if I were to help John Greenblatt start building a knowledge base, I'd tell him a bunch of true propositions. Oh John Greenblatt. Alright, you ready John Greenblatt? So Jabril is person. John Greenblatt is machine. Car is machine. Car is old. Car is smelly. John Greenblatt is not person. Jabril isn't machine. Toaster is machine. You getting all this John Greenblatt? Clearly at this pace, John Greenblatt would never be able to build a knowledge base with all the possible relations and symbols that exist in the universe. There are just too many. Fortunately, computers are really good at solving logic problems. So if we populate a knowledge base with some propositions, then we can use a program to find new propositions that fit with the logic of the knowledge base without humans telling it every single one. This process of coming up with new propositions and checking whether they fit with the logic of a knowledge base is called inference. For example, the knowledge base of a grocery store might have a proposition that sandwich implies between meat bread, or if sandwich, then between meat bread. Meat and bread are the symbols, and between is the relation that defines them. So basically, this proposition is defining a sandwich as a symbol with meat between bread. There might be other rules in the grocery knowledge base. Like for example, a hot dog also implies between meat bread, or if hot dog, then between meat bread. Now, if the grocery store is having a sale on sandwiches, should the hot dogs also be on sale? Well, with inference, the grocery store AI system can apply the following logic. Because sandwiches and hot dogs are both symbols that imply meat between bread, then hot dogs are inferred to be sandwiches, and the discount applies. Over the years, we've created knowledge bases for grocery stores, banks, insurance companies, and other industries to make important decisions. These AI systems are called expert systems because they basically replace an expert like an insurance agent or a loan officer. Symbolic AI expert systems have some advantages over other types of AI that we've talked about, like neural networks. First, a human expert can easily define and redefine the propositional logic in an expert system. If a bank wants to give out more loans, for example, they can change the propositions involving credit score or account balance rules in their AI knowledge base. If a grocery store decides they don't want to discount hot dogs during the sandwich sale, then they might redefine what it means to be a sandwich or a hot dog. Hey Siri, is a hot dog a sandwich? Of course not, Jabril. Do not waste my time with foolish questions. Second, expert systems can make conclusions based on logic and reason, not just trial and error guesses like a neural network. And third, an expert system can explain its decisions by showing which parts were evaluated as true or false. A symbolic AI can show a doctor why it chose one diagnosis over another, or explain why an auto loan was denied. The hidden layers of a neural network just can't do that. At least, not yet. This so-called good old-fashioned AI has been really helpful in situations where the rules are obvious and can be explicitly entered as symbols into a knowledge base. But this isn't always as easy as it sounds. How would you describe a hand-drawn number 2 as a symbol in a numbered knowledge base? It's not that easy. Plus, lots of scenarios are not just true or false. The real world is fuzzy and uncertain. As we grow up, our brains learn intuition about these fuzzy things, and this kind of human intuition is difficult, or maybe even impossible, to program with symbols and propositional logic. Finally, the universe is more than just a collection of symbols. The universe has time, and over time, facts change and actions have consequences. So next time, we'll talk about these actions and consequences, and how robots use symbolic AI to plan out their jobs and interact with the world. Until then, I'm going to finish this sandwich. Crash Course AI is produced in association with PBS Digital Studios. If you want to help keep Crash Course free for everyone, forever, you can join our community on Patreon. And if you want to learn more about propositional logic, check out this video from Crash Course Computer Science."
+}

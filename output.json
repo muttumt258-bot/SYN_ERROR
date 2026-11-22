@@ -1,0 +1,22 @@
+[
+    {
+        "start": 0.0,
+        "end": 1.5,
+        "text": " In today's video we will learn"
+    },
+    {
+        "start": 1.5,
+        "end": 5.62,
+        "text": " How to use audio, video and media elements in HTML"
+    },
+    {
+        "start": 5.62,
+        "end": 7.62,
+        "text": " We saw in our very first video"
+    },
+    {
+        "start": 7.62,
+        "end": 10.0,
+        "text": " That we embed videos in HTML"
+    }
+]

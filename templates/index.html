@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course video search</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --surface: #ffffff; --text: #1d2330; --muted: #5d6676;
+    --line: #d9dde5; --accent: #1f5fbf; --accent-text: #ffffff; --active: #e8f0fc;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171d; --surface: #1c2028; --text: #e7eaf0; --muted: #a0a8b8;
+      --line: #313846; --accent: #6ea3f2; --accent-text: #0e1624; --active: #243349;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 1.4rem; margin: 0 0 16px; }
+  h2 { font-size: 1rem; margin: 24px 0 8px; }
+  form { display: flex; gap: 8px; }
+  input[type=text] {
+    flex: 1; padding: 10px 12px; font: inherit; color: var(--text);
+    background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
+  }
+  button {
+    font: inherit; padding: 10px 16px; border-radius: 6px; cursor: pointer;
+    border: 1px solid var(--accent); background: var(--accent); color: var(--accent-text);
+  }
+  button:disabled { opacity: .6; cursor: default; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #status { color: var(--muted); margin: 12px 0 0; min-height: 1.5em; }
+  #status.error { color: #c0392b; }
+  #results[hidden] { display: none; }
+  video { width: 100%; background: #000; border-radius: 6px; display: block; }
+  .now { margin: 8px 0 0; font-weight: 600; }
+  .snippet { margin: 4px 0 0; color: var(--muted); }
+  .answer {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
+    padding: 12px 14px; white-space: pre-wrap;
+  }
+  .answer.waiting { color: var(--muted); }
+  .cards { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  .card {
+    text-align: left; background: var(--surface); color: var(--text);
+    border: 1px solid var(--line); padding: 10px 12px;
+  }
+  .card:hover { background: var(--active); }
+  .card strong { display: block; }
+  .card span { display: block; color: var(--muted); font-size: .9rem; }
+  .card .time { color: var(--accent); font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Course video search</h1>
+
+  <form id="form">
+    <input type="text" id="q" placeholder="Ask a question, for example: what is depth first search" aria-label="Your question" autocomplete="off">
+    <button type="submit" id="go">Search</button>
+  </form>
+  <p id="status" role="status"></p>
+
+  <section id="results" hidden>
+    <video id="player" controls></video>
+    <p class="now" id="now"></p>
+    <p class="snippet" id="snippet"></p>
+
+    <h2>Explanation</h2>
+    <div class="answer waiting" id="answer"></div>
+
+    <h2>Not what you were looking for?</h2>
+    <div class="cards" id="cards"></div>
+  </section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const player = $("player");
+const LEAD_IN = 3;          // start a few seconds early
+let results = [];
+let current = 0;
+let searchId = 0;           // ignores answers from older searches
+
+async function post(url, body) {
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || "Request failed (" + res.status + ")");
+  return data;
+}
+
+function setStatus(msg, isError) {
+  $("status").textContent = msg;
+  $("status").className = isError ? "error" : "";
+}
+
+function playResult(i) {
+  current = i;
+  const r = results[i];
+  const seekTo = Math.max(0, r.start - LEAD_IN);
+
+  const seekAndPlay = () => {
+    player.currentTime = seekTo;
+    player.play().catch(() => {});   // browser may block autoplay; video stays paused at the spot
+  };
+
+  if (player.dataset.number === r.number && player.readyState >= 1) {
+    seekAndPlay();                    // same video: just seek
+  } else {
+    player.dataset.number = r.number;
+    player.addEventListener("loadedmetadata", seekAndPlay, { once: true });
+    player.src = "/video/" + encodeURIComponent(r.number);
+  }
+
+  $("now").textContent = "Video " + r.number + ": " + r.title + " (from " + r.start_fmt + ")";
+  $("snippet").textContent = "“" + r.snippet.trim() + "…”";
+  renderCards();
+}
+
+function renderCards() {
+  const box = $("cards");
+  box.innerHTML = "";
+  results.forEach((r, i) => {
+    if (i === current) return;        // the playing result is not listed
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "card";
+    const title = document.createElement("strong");
+    title.textContent = r.title;
+    const time = document.createElement("span");
+    time.className = "time";
+    time.textContent = "Video " + r.number + " at " + r.start_fmt;
+    const snip = document.createElement("span");
+    snip.textContent = r.snippet.trim().slice(0, 110) + "…";
+    b.append(title, time, snip);
+    b.addEventListener("click", () => playResult(i));
+    box.appendChild(b);
+  });
+}
+
+async function loadExplanation(question, myId) {
+  const box = $("answer");
+  box.className = "answer waiting";
+  box.textContent = "Writing an explanation. This can take a minute, and the video is ready to use meanwhile.";
+  try {
+    const ids = results.slice(0, 3).map((r) => r.chunk_id);
+    const data = await post("/explain", { question, chunk_ids: ids });
+    if (myId !== searchId) return;
+    box.className = "answer";
+    box.textContent = data.answer;
+  } catch (err) {
+    if (myId !== searchId) return;
+    box.className = "answer waiting";
+    box.textContent = "Couldn’t write an explanation: " + err.message;
+  }
+}
+
+$("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const question = $("q").value.trim();
+  if (!question) { setStatus("Type a question first.", true); return; }
+
+  const myId = ++searchId;
+  $("go").disabled = true;
+  setStatus("Searching…");
+  try {
+    const data = await post("/search", { question });
+    if (myId !== searchId) return;
+    results = data.results || [];
+    if (!results.length) {
+      $("results").hidden = true;
+      setStatus("No matching video moments found. Try different words.", true);
+      return;
+    }
+    setStatus("");
+    $("results").hidden = false;
+    playResult(0);
+    loadExplanation(question, myId);   // runs in the background
+  } catch (err) {
+    setStatus("Search failed: " + err.message, true);
+  } finally {
+    $("go").disabled = false;
+  }
+});
+</script>
+</body>
+</html>
