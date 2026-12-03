@@ -20,10 +20,10 @@ def create_embedding(text_list, batch_size=200):
     return all_embeddings
 
 
-def merge_chunks(chunks, window=10, stride=5):#stride we are using to even pit overlapping parts as well
+def merge_chunks(chunks, numchunks=10, overlap=5):
     merged = []
-    for i in range(0, len(chunks), stride):
-        group = chunks[i:i + window]
+    for i in range(0, len(chunks), overlap):
+        group = chunks[i:i + numchunks]
         if not group:
             break
         merged.append({

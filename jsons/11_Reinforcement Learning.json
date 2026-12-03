@@ -1,1 +1,1272 @@
-{"chunks": [{"number": "11", "title": "Reinforcement Learning", "start": 0.0, "end": 3.92, "text": " Hey, I'm Jabril, and welcome to Crash Course AI."}, {"number": "11", "title": "Reinforcement Learning", "start": 3.92, "end": 6.92, "text": " Say I want to get a cookie from a jar that's on a tall shelf."}, {"number": "11", "title": "Reinforcement Learning", "start": 6.92, "end": 10.0, "text": " There isn't one right way to get the cookies."}, {"number": "11", "title": "Reinforcement Learning", "start": 10.0, "end": 15.84, "text": " Maybe I find a ladder, or use a lasso, or build a complicated system of pulleys."}, {"number": "11", "title": "Reinforcement Learning", "start": 15.84, "end": 19.38, "text": " These could all be brilliant or terrible ideas."}, {"number": "11", "title": "Reinforcement Learning", "start": 19.38, "end": 24.28, "text": " But if something works, I get the sweet taste of victory, and I learn that doing the same"}, {"number": "11", "title": "Reinforcement Learning", "start": 24.28, "end": 26.8, "text": " thing could get me another cookie in the future."}, {"number": "11", "title": "Reinforcement Learning", "start": 26.8, "end": 31.28, "text": " We learn lots of things by trial and error, and this kind of learning by doing to achieve"}, {"number": "11", "title": "Reinforcement Learning", "start": 31.28, "end": 35.120000000000005, "text": " complicated goals is called reinforcement learning."}, {"number": "11", "title": "Reinforcement Learning", "start": 35.120000000000005, "end": 44.28, "text": " INTRO"}, {"number": "11", "title": "Reinforcement Learning", "start": 44.28, "end": 48.96, "text": " So far, we've talked about two types of learning in Crash Course AI."}, {"number": "11", "title": "Reinforcement Learning", "start": 48.96, "end": 53.519999999999996, "text": " Supervised learning, where a teacher gives an AI answers to learn from, and unsupervised"}, {"number": "11", "title": "Reinforcement Learning", "start": 53.52, "end": 57.400000000000006, "text": " learning, where an AI tries to find patterns in the world."}, {"number": "11", "title": "Reinforcement Learning", "start": 57.400000000000006, "end": 61.32, "text": " Reinforcement learning is particularly useful for situations where we want to train AIs"}, {"number": "11", "title": "Reinforcement Learning", "start": 61.32, "end": 64.84, "text": " to have certain skills we don't fully understand ourselves."}, {"number": "11", "title": "Reinforcement Learning", "start": 64.84, "end": 69.64, "text": " For example, I'm pretty good at walking, but trying to explain the process of walking"}, {"number": "11", "title": "Reinforcement Learning", "start": 69.64, "end": 71.96000000000001, "text": " is kind of difficult."}, {"number": "11", "title": "Reinforcement Learning", "start": 71.96000000000001, "end": 76.12, "text": " What angle should your femur be relative to your foot, and should you move it with the"}, {"number": "11", "title": "Reinforcement Learning", "start": 76.12, "end": 80.12, "text": " average angular velocity of\u2026 yeah, never mind."}, {"number": "11", "title": "Reinforcement Learning", "start": 80.12, "end": 81.48, "text": " It's really difficult."}, {"number": "11", "title": "Reinforcement Learning", "start": 81.48, "end": 86.60000000000001, "text": " With reinforcement learning, we can train AIs to perform complicated tasks."}, {"number": "11", "title": "Reinforcement Learning", "start": 86.60000000000001, "end": 91.36, "text": " But unlike other techniques, we only have to tell them at the very end of the task if"}, {"number": "11", "title": "Reinforcement Learning", "start": 91.36, "end": 95.44, "text": " they succeeded, and then ask them to tell us how well they did."}, {"number": "11", "title": "Reinforcement Learning", "start": 95.44, "end": 100.80000000000001, "text": " We're going to focus on this general case, but sometimes this feedback could come earlier."}, {"number": "11", "title": "Reinforcement Learning", "start": 100.80000000000001, "end": 105.96000000000001, "text": " So if we want an AI to learn to walk, we give them a reward if they're both standing up"}, {"number": "11", "title": "Reinforcement Learning", "start": 105.96000000000001, "end": 110.96000000000001, "text": " and moving forward, and then figure out what steps they took to get to that point."}, {"number": "11", "title": "Reinforcement Learning", "start": 110.96, "end": 116.08, "text": " The longer the AI stands up and moves forward, the longer it's walking, and the more reward"}, {"number": "11", "title": "Reinforcement Learning", "start": 116.08, "end": 117.19999999999999, "text": " it gets."}, {"number": "11", "title": "Reinforcement Learning", "start": 117.19999999999999, "end": 122.82, "text": " So you can kind of see how the key to reinforcement learning is just trial and error over and"}, {"number": "11", "title": "Reinforcement Learning", "start": 122.82, "end": 123.82, "text": " over again."}, {"number": "11", "title": "Reinforcement Learning", "start": 123.82, "end": 128.54, "text": " For humans, a reward might be a cookie or the joy of winning a board game."}, {"number": "11", "title": "Reinforcement Learning", "start": 128.54, "end": 134.07999999999998, "text": " But for an AI system, a reward is just a small positive signal that basically tells it, good"}, {"number": "11", "title": "Reinforcement Learning", "start": 134.07999999999998, "end": 136.2, "text": " job and do that again."}, {"number": "11", "title": "Reinforcement Learning", "start": 136.2, "end": 140.4, "text": " Google DeepMind got some pretty impressive results when they used reinforcement learning"}, {"number": "11", "title": "Reinforcement Learning", "start": 140.4, "end": 146.20000000000002, "text": " to teach virtual AI systems to walk, jump, and even duck under obstacles."}, {"number": "11", "title": "Reinforcement Learning", "start": 146.20000000000002, "end": 150.18, "text": " It looks kind of silly, but works pretty well."}, {"number": "11", "title": "Reinforcement Learning", "start": 150.18, "end": 153.64000000000001, "text": " Other researchers have even helped real-life robots learn to walk."}, {"number": "11", "title": "Reinforcement Learning", "start": 153.64000000000001, "end": 158.36, "text": " Seeing the end result is pretty fun and can help us understand the goals of reinforcement"}, {"number": "11", "title": "Reinforcement Learning", "start": 158.36, "end": 159.36, "text": " learning."}, {"number": "11", "title": "Reinforcement Learning", "start": 159.36, "end": 163.04000000000002, "text": " But to really understand how reinforcement learning works, we have to learn new language"}, {"number": "11", "title": "Reinforcement Learning", "start": 163.04000000000002, "end": 165.76, "text": " to talk about these AI and what they're doing."}, {"number": "11", "title": "Reinforcement Learning", "start": 165.84, "end": 171.44, "text": " Similar to previous episodes, we have an AI, or agent, that is our loyal subject that's"}, {"number": "11", "title": "Reinforcement Learning", "start": 171.44, "end": 172.44, "text": " going to learn."}, {"number": "11", "title": "Reinforcement Learning", "start": 172.44, "end": 178.26, "text": " An agent makes predictions, or performs actions, like moving a tiny bit forward or picking"}, {"number": "11", "title": "Reinforcement Learning", "start": 178.26, "end": 180.79999999999998, "text": " the next best move in a game."}, {"number": "11", "title": "Reinforcement Learning", "start": 180.79999999999998, "end": 186.12, "text": " And it performs actions based on its current inputs, which we call the states."}, {"number": "11", "title": "Reinforcement Learning", "start": 186.12, "end": 189.98, "text": " In supervised learning, after each action, we would have a training label that tells"}, {"number": "11", "title": "Reinforcement Learning", "start": 189.98, "end": 192.66, "text": " our AI whether it did the right thing or not."}, {"number": "11", "title": "Reinforcement Learning", "start": 192.66, "end": 197.02, "text": " We can't do that with reinforcement learning because we don't know what the right thing"}, {"number": "11", "title": "Reinforcement Learning", "start": 197.02, "end": 200.54, "text": " actually is until it's completely done with the task."}, {"number": "11", "title": "Reinforcement Learning", "start": 200.54, "end": 204.9, "text": " This difference actually highlights one of the hardest parts of reinforcement learning,"}, {"number": "11", "title": "Reinforcement Learning", "start": 204.9, "end": 206.85999999999999, "text": " called credit assignment."}, {"number": "11", "title": "Reinforcement Learning", "start": 206.85999999999999, "end": 212.5, "text": " It's hard to know which actions helped us get to the reward and should get the credit,"}, {"number": "11", "title": "Reinforcement Learning", "start": 212.5, "end": 217.06, "text": " and which actions slow down our AI when we don't pause to think after every action."}, {"number": "11", "title": "Reinforcement Learning", "start": 217.06, "end": 220.85999999999999, "text": " So the agent ends up interacting with its environment for a while, whether that's"}, {"number": "11", "title": "Reinforcement Learning", "start": 220.86, "end": 224.86, "text": " a game board, a virtual maze, or a real-life kitchen."}, {"number": "11", "title": "Reinforcement Learning", "start": 224.86, "end": 229.94000000000003, "text": " And the agent takes many actions until it gets a reward, which we give out when it wins"}, {"number": "11", "title": "Reinforcement Learning", "start": 229.94000000000003, "end": 233.98000000000002, "text": " a game or gets that cookie jar from that really tall shelf."}, {"number": "11", "title": "Reinforcement Learning", "start": 233.98000000000002, "end": 239.18, "text": " Then every time the agent wins or succeeds at its task, we look back on the actions it"}, {"number": "11", "title": "Reinforcement Learning", "start": 239.18, "end": 244.14000000000001, "text": " took and slowly figure out what game states were helpful and which ones weren't."}, {"number": "11", "title": "Reinforcement Learning", "start": 244.14000000000001, "end": 248.14000000000001, "text": " During this reflection, we're assigning value to those different game states and deciding"}, {"number": "11", "title": "Reinforcement Learning", "start": 248.17999999999998, "end": 251.38, "text": " on a policy for which actions work best."}, {"number": "11", "title": "Reinforcement Learning", "start": 251.38, "end": 255.45999999999998, "text": " We need values and policies to get anything done in reinforcement learning."}, {"number": "11", "title": "Reinforcement Learning", "start": 255.45999999999998, "end": 258.3, "text": " Let's say I see some food in the kitchen."}, {"number": "11", "title": "Reinforcement Learning", "start": 258.3, "end": 262.08, "text": " A box, a small bag, and a plate with a donut."}, {"number": "11", "title": "Reinforcement Learning", "start": 262.08, "end": 267.41999999999996, "text": " So my brain can assign each of these a value, a numerical yumminess value."}, {"number": "11", "title": "Reinforcement Learning", "start": 267.41999999999996, "end": 270.52, "text": " The box probably has 6 donuts in it."}, {"number": "11", "title": "Reinforcement Learning", "start": 270.52, "end": 272.74, "text": " The bag probably has 2."}, {"number": "11", "title": "Reinforcement Learning", "start": 272.74, "end": 274.2, "text": " And the plate just has 1."}, {"number": "11", "title": "Reinforcement Learning", "start": 274.2, "end": 277.34, "text": " So the values I assign are 6, 2, and 1."}, {"number": "11", "title": "Reinforcement Learning", "start": 277.34, "end": 282.17999999999995, "text": " Now that I've assigned each of them a value, I can decide on a policy to plan what action"}, {"number": "11", "title": "Reinforcement Learning", "start": 282.17999999999995, "end": 283.17999999999995, "text": " to take."}, {"number": "11", "title": "Reinforcement Learning", "start": 283.17999999999995, "end": 288.65999999999997, "text": " The simplest policy is just to go to the highest value, that box of possibly 6 donuts."}, {"number": "11", "title": "Reinforcement Learning", "start": 288.65999999999997, "end": 293.09999999999997, "text": " But I can't see inside of it, and it could be a box of bagels."}, {"number": "11", "title": "Reinforcement Learning", "start": 293.09999999999997, "end": 295.28, "text": " So it's high risk, high reward."}, {"number": "11", "title": "Reinforcement Learning", "start": 295.28, "end": 300.9, "text": " Another policy could be low reward, but low risk, going with the plate with one guaranteed"}, {"number": "11", "title": "Reinforcement Learning", "start": 300.9, "end": 302.17999999999995, "text": " delicious donut."}, {"number": "11", "title": "Reinforcement Learning", "start": 302.17999999999995, "end": 306.5, "text": " Personally, though, I'd pick a middle-grown policy and go for the bag, because I have"}, {"number": "11", "title": "Reinforcement Learning", "start": 306.5, "end": 311.5, "text": " a better chance of guessing that there are donuts inside a bag than the box, and a value"}, {"number": "11", "title": "Reinforcement Learning", "start": 311.5, "end": 313.94, "text": " of one donut just isn't enough."}, {"number": "11", "title": "Reinforcement Learning", "start": 313.94, "end": 315.86, "text": " That's a lot of vocab."}, {"number": "11", "title": "Reinforcement Learning", "start": 315.86, "end": 318.34, "text": " So let's see these concepts in action."}, {"number": "11", "title": "Reinforcement Learning", "start": 318.34, "end": 322.28, "text": " Our example is going to focus on a mathematical framework that could be used with different"}, {"number": "11", "title": "Reinforcement Learning", "start": 322.28, "end": 323.94, "text": " underlying machine learning techniques."}, {"number": "11", "title": "Reinforcement Learning", "start": 323.94, "end": 328.86, "text": " Let's say John-Green-bot wants to go to the charging station to recharge his batteries."}, {"number": "11", "title": "Reinforcement Learning", "start": 328.86, "end": 333.66, "text": " In this example, John-Green-bot is a brand new agent, and the room is the environment"}, {"number": "11", "title": "Reinforcement Learning", "start": 333.66, "end": 335.0, "text": " he needs to learn about."}, {"number": "11", "title": "Reinforcement Learning", "start": 335.0, "end": 340.6, "text": " From where he is now in the room, he has four possible actions, move up, down, left, or"}, {"number": "11", "title": "Reinforcement Learning", "start": 340.6, "end": 341.6, "text": " right."}, {"number": "11", "title": "Reinforcement Learning", "start": 341.6, "end": 347.0, "text": " And his state is a couple of different inputs, where he is, where he came from, and what"}, {"number": "11", "title": "Reinforcement Learning", "start": 347.0, "end": 348.08, "text": " he sees."}, {"number": "11", "title": "Reinforcement Learning", "start": 348.08, "end": 351.88, "text": " For this example, we'll assume John-Green-bot can see the whole room."}, {"number": "11", "title": "Reinforcement Learning", "start": 351.88, "end": 356.72, "text": " So when he moves up, or any direction, his state changes."}, {"number": "11", "title": "Reinforcement Learning", "start": 356.72, "end": 361.48, "text": " But he doesn't yet know if moving up was a good idea, because he hasn't reached the"}, {"number": "11", "title": "Reinforcement Learning", "start": 361.48, "end": 362.48, "text": " goal."}, {"number": "11", "title": "Reinforcement Learning", "start": 362.48, "end": 365.84000000000003, "text": " So go on, John-Green-bot, explore."}, {"number": "11", "title": "Reinforcement Learning", "start": 365.84000000000003, "end": 375.16, "text": " He found the battery!"}, {"number": "11", "title": "Reinforcement Learning", "start": 375.16, "end": 378.88, "text": " So he got a reward, that little plus one."}, {"number": "11", "title": "Reinforcement Learning", "start": 378.88, "end": 383.96000000000004, "text": " Now we can look back at the path he took and give all the cells he walked through a value."}, {"number": "11", "title": "Reinforcement Learning", "start": 383.96000000000004, "end": 389.04, "text": " Specifically, a higher value for those near the goal, and a lower for those further away."}, {"number": "11", "title": "Reinforcement Learning", "start": 389.04, "end": 393.68, "text": " These higher and lower values help with the trial and error of reinforcement learning,"}, {"number": "11", "title": "Reinforcement Learning", "start": 393.68, "end": 398.04, "text": " and they give our agent more information about better actions to take when he tries again."}, {"number": "11", "title": "Reinforcement Learning", "start": 398.04, "end": 403.52000000000004, "text": " So if we put John-Green-bot back at the start, he'll want to decide on a policy that maximizes"}, {"number": "11", "title": "Reinforcement Learning", "start": 403.52000000000004, "end": 404.52000000000004, "text": " reward."}, {"number": "11", "title": "Reinforcement Learning", "start": 404.52000000000004, "end": 409.88, "text": " Since he already knows a path to the battery, he'll walk along that path, and he's guaranteed"}, {"number": "11", "title": "Reinforcement Learning", "start": 409.88, "end": 411.68, "text": " another plus one."}, {"number": "11", "title": "Reinforcement Learning", "start": 411.68, "end": 417.08000000000004, "text": " But that's too easy, and kind of boring if John-Green-bot just takes the same long"}, {"number": "11", "title": "Reinforcement Learning", "start": 417.08000000000004, "end": 418.96000000000004, "text": " winding path every time."}, {"number": "11", "title": "Reinforcement Learning", "start": 418.96, "end": 424.0, "text": " So another important concept in reinforcement learning is the tradeoff between exploitation"}, {"number": "11", "title": "Reinforcement Learning", "start": 424.0, "end": 425.44, "text": " and exploration."}, {"number": "11", "title": "Reinforcement Learning", "start": 425.44, "end": 430.2, "text": " Now that John-Green-bot knows one way to get the battery, he could just exploit his knowledge"}, {"number": "11", "title": "Reinforcement Learning", "start": 430.2, "end": 433.03999999999996, "text": " by always taking the same ten actions."}, {"number": "11", "title": "Reinforcement Learning", "start": 433.03999999999996, "end": 435.71999999999997, "text": " It's not a terrible idea."}, {"number": "11", "title": "Reinforcement Learning", "start": 435.71999999999997, "end": 439.15999999999997, "text": " He knows he won't get lost, and he'll definitely get a reward."}, {"number": "11", "title": "Reinforcement Learning", "start": 439.15999999999997, "end": 443.59999999999997, "text": " But this ten-action path is also pretty inefficient."}, {"number": "11", "title": "Reinforcement Learning", "start": 443.59999999999997, "end": 446.15999999999997, "text": " There are probably more efficient paths out there."}, {"number": "11", "title": "Reinforcement Learning", "start": 446.16, "end": 449.52000000000004, "text": " So exploitation may not be the best strategy."}, {"number": "11", "title": "Reinforcement Learning", "start": 449.52000000000004, "end": 454.48, "text": " It's usually worth trying lots of different actions to see what happens, which is a strategy"}, {"number": "11", "title": "Reinforcement Learning", "start": 454.48, "end": 456.88000000000005, "text": " called exploration."}, {"number": "11", "title": "Reinforcement Learning", "start": 456.88000000000005, "end": 461.38000000000005, "text": " Every new path that John-Green-bot takes will give him a bit more data about the best ways"}, {"number": "11", "title": "Reinforcement Learning", "start": 461.38000000000005, "end": 462.64000000000004, "text": " to get a reward."}, {"number": "11", "title": "Reinforcement Learning", "start": 462.64000000000004, "end": 467.18, "text": " So let's let John-Green-bot explore for a hundred actions, and after he completes"}, {"number": "11", "title": "Reinforcement Learning", "start": 467.18, "end": 470.68, "text": " a path, we'll update the values of the cells he's been to."}, {"number": "11", "title": "Reinforcement Learning", "start": 470.68, "end": 473.40000000000003, "text": " Now we can look at these new values."}, {"number": "11", "title": "Reinforcement Learning", "start": 473.4, "end": 478.15999999999997, "text": " During exploration, John-Green-bot found a shortcut, so he knows a path that only takes"}, {"number": "11", "title": "Reinforcement Learning", "start": 478.15999999999997, "end": 480.4, "text": " four actions to get to the goal."}, {"number": "11", "title": "Reinforcement Learning", "start": 480.4, "end": 485.52, "text": " This means our new policy, which always chooses the best value for the next action, will take"}, {"number": "11", "title": "Reinforcement Learning", "start": 485.52, "end": 488.64, "text": " John-Green-bot down this faster path to the target."}, {"number": "11", "title": "Reinforcement Learning", "start": 488.64, "end": 492.76, "text": " That's much better than before, but we paid a cost."}, {"number": "11", "title": "Reinforcement Learning", "start": 492.76, "end": 497.47999999999996, "text": " Because during those 100 actions of exploration, he took some paths that were even more inefficient"}, {"number": "11", "title": "Reinforcement Learning", "start": 497.47999999999996, "end": 502.21999999999997, "text": " than the first ten-action path, and only got a total of 6 points."}, {"number": "11", "title": "Reinforcement Learning", "start": 502.22, "end": 506.26000000000005, "text": " If John-Green-bot had just exploited his knowledge of that first path for those 100"}, {"number": "11", "title": "Reinforcement Learning", "start": 506.26000000000005, "end": 511.18, "text": " actions, he could have made it to the battery ten times and gotten ten points."}, {"number": "11", "title": "Reinforcement Learning", "start": 511.18, "end": 515.02, "text": " So you could say the exploration was a waste of time."}, {"number": "11", "title": "Reinforcement Learning", "start": 515.02, "end": 518.96, "text": " But if we start a new competition between the new John-Green-bot, who knows a four-action"}, {"number": "11", "title": "Reinforcement Learning", "start": 518.96, "end": 523.5, "text": " path, and his younger, more foolish self, who knows a ten-action path, over a hundred"}, {"number": "11", "title": "Reinforcement Learning", "start": 523.5, "end": 528.6600000000001, "text": " actions, the new John-Green-bot will be able to get 25 points because his path is much"}, {"number": "11", "title": "Reinforcement Learning", "start": 528.6600000000001, "end": 529.82, "text": " faster."}, {"number": "11", "title": "Reinforcement Learning", "start": 529.82, "end": 532.0400000000001, "text": " His reinforcement learning helped."}, {"number": "11", "title": "Reinforcement Learning", "start": 532.04, "end": 536.68, "text": " So should we explore more to try and find an even better path, or should we just use"}, {"number": "11", "title": "Reinforcement Learning", "start": 536.68, "end": 540.16, "text": " exploitation right away to collect more points?"}, {"number": "11", "title": "Reinforcement Learning", "start": 540.16, "end": 545.8, "text": " In many reinforcement learning problems, we need a balance of exploration and exploitation,"}, {"number": "11", "title": "Reinforcement Learning", "start": 545.8, "end": 548.24, "text": " and people are actively researching this tradeoff."}, {"number": "11", "title": "Reinforcement Learning", "start": 548.24, "end": 552.8, "text": " These kinds of problems can get even more complicated if we add different rewards, like"}, {"number": "11", "title": "Reinforcement Learning", "start": 552.8, "end": 556.42, "text": " a plus one battery and a plus three bigger battery."}, {"number": "11", "title": "Reinforcement Learning", "start": 556.42, "end": 561.52, "text": " Or there could even be negative rewards that John-Green-bot needs to learn to avoid, like"}, {"number": "11", "title": "Reinforcement Learning", "start": 561.52, "end": 562.64, "text": " this black hole."}, {"number": "11", "title": "Reinforcement Learning", "start": 562.64, "end": 566.92, "text": " If we let John-Green-bot explore this new environment using reinforcement learning,"}, {"number": "11", "title": "Reinforcement Learning", "start": 566.92, "end": 569.24, "text": " sometimes he falls into the black hole."}, {"number": "11", "title": "Reinforcement Learning", "start": 569.24, "end": 573.4399999999999, "text": " So the cells will end up having different values than the earlier environment, and there"}, {"number": "11", "title": "Reinforcement Learning", "start": 573.4399999999999, "end": 575.0799999999999, "text": " could be a different best policy."}, {"number": "11", "title": "Reinforcement Learning", "start": 575.0799999999999, "end": 578.8, "text": " Plus, the whole environment can change in many of these problems."}, {"number": "11", "title": "Reinforcement Learning", "start": 578.8, "end": 583.8, "text": " If we have an AI in our car helping us drive home, the same road will have different people,"}, {"number": "11", "title": "Reinforcement Learning", "start": 583.8, "end": 587.48, "text": " bicycles, cars, and black holes on it every day."}, {"number": "11", "title": "Reinforcement Learning", "start": 587.48, "end": 591.12, "text": " There might even be construction that completely reroutes us."}, {"number": "11", "title": "Reinforcement Learning", "start": 591.12, "end": 596.0, "text": " This is where reinforcement learning problems get even more fun, but much harder."}, {"number": "11", "title": "Reinforcement Learning", "start": 596.0, "end": 600.8, "text": " When John-Green-bot was learning how to navigate on that small grid, cells closer to the battery"}, {"number": "11", "title": "Reinforcement Learning", "start": 600.8, "end": 603.68, "text": " had higher values than those further away."}, {"number": "11", "title": "Reinforcement Learning", "start": 603.68, "end": 608.04, "text": " But for many problems, we want to use a value function to think about what we've done"}, {"number": "11", "title": "Reinforcement Learning", "start": 608.04, "end": 611.5600000000001, "text": " so far, and decide on the next move using math."}, {"number": "11", "title": "Reinforcement Learning", "start": 611.5600000000001, "end": 616.04, "text": " For example, in this situation where an AI is helping us drive home, if we're optimizing"}, {"number": "11", "title": "Reinforcement Learning", "start": 616.04, "end": 620.52, "text": " safety and we see the brake lights of the car in front of us, it's probably time to"}, {"number": "11", "title": "Reinforcement Learning", "start": 620.52, "end": 621.84, "text": " slow down."}, {"number": "11", "title": "Reinforcement Learning", "start": 621.84, "end": 625.3199999999999, "text": " But if we saw donuts in the street, we would want to stop."}, {"number": "11", "title": "Reinforcement Learning", "start": 625.3199999999999, "end": 629.96, "text": " So reinforcement learning is a powerful tool that's been around for decades."}, {"number": "11", "title": "Reinforcement Learning", "start": 629.96, "end": 634.52, "text": " But a lot of these problems need a ton of data and a ton of time to solve."}, {"number": "11", "title": "Reinforcement Learning", "start": 634.52, "end": 638.24, "text": " There have been really impressive results recently thanks to deep reinforcement learning"}, {"number": "11", "title": "Reinforcement Learning", "start": 638.24, "end": 640.12, "text": " on large-scale computing."}, {"number": "11", "title": "Reinforcement Learning", "start": 640.12, "end": 645.4399999999999, "text": " These systems can explore massive environments in a huge number of states, leading to results"}, {"number": "11", "title": "Reinforcement Learning", "start": 645.4399999999999, "end": 647.56, "text": " like AIs learning to play games."}, {"number": "11", "title": "Reinforcement Learning", "start": 647.5999999999999, "end": 652.2399999999999, "text": " At the core of a lot of these problems are discrete symbols, like a command for forward"}, {"number": "11", "title": "Reinforcement Learning", "start": 652.2399999999999, "end": 654.64, "text": " or the squares on a game board."}, {"number": "11", "title": "Reinforcement Learning", "start": 654.64, "end": 659.68, "text": " So how to reason and plan in these spaces is a key part of AI."}, {"number": "11", "title": "Reinforcement Learning", "start": 659.68, "end": 664.02, "text": " Next week, we'll dive into symbolic AI and how it's a powerful tool for systems we"}, {"number": "11", "title": "Reinforcement Learning", "start": 664.02, "end": 666.06, "text": " use every day."}, {"number": "11", "title": "Reinforcement Learning", "start": 666.06, "end": 667.06, "text": " See you then."}, {"number": "11", "title": "Reinforcement Learning", "start": 667.06, "end": 671.52, "text": " Crash Course AI is produced in association with PBS Digital Studios."}, {"number": "11", "title": "Reinforcement Learning", "start": 671.52, "end": 675.28, "text": " If you want to help keep Crash Course free for everyone, forever, you can join our community"}, {"number": "11", "title": "Reinforcement Learning", "start": 675.28, "end": 676.28, "text": " on Patreon."}, {"number": "11", "title": "Reinforcement Learning", "start": 676.6, "end": 681.0, "text": " And if you want to learn about other approaches to control robot behavior, check out this"}, {"number": "11", "title": "Reinforcement Learning", "start": 681.0, "end": 683.48, "text": " video from Crash Course Computer Science."}], "text": " Hey, I'm Jabril, and welcome to Crash Course AI. Say I want to get a cookie from a jar that's on a tall shelf. There isn't one right way to get the cookies. Maybe I find a ladder, or use a lasso, or build a complicated system of pulleys. These could all be brilliant or terrible ideas. But if something works, I get the sweet taste of victory, and I learn that doing the same thing could get me another cookie in the future. We learn lots of things by trial and error, and this kind of learning by doing to achieve complicated goals is called reinforcement learning. INTRO So far, we've talked about two types of learning in Crash Course AI. Supervised learning, where a teacher gives an AI answers to learn from, and unsupervised learning, where an AI tries to find patterns in the world. Reinforcement learning is particularly useful for situations where we want to train AIs to have certain skills we don't fully understand ourselves. For example, I'm pretty good at walking, but trying to explain the process of walking is kind of difficult. What angle should your femur be relative to your foot, and should you move it with the average angular velocity of\u2026 yeah, never mind. It's really difficult. With reinforcement learning, we can train AIs to perform complicated tasks. But unlike other techniques, we only have to tell them at the very end of the task if they succeeded, and then ask them to tell us how well they did. We're going to focus on this general case, but sometimes this feedback could come earlier. So if we want an AI to learn to walk, we give them a reward if they're both standing up and moving forward, and then figure out what steps they took to get to that point. The longer the AI stands up and moves forward, the longer it's walking, and the more reward it gets. So you can kind of see how the key to reinforcement learning is just trial and error over and over again. For humans, a reward might be a cookie or the joy of winning a board game. But for an AI system, a reward is just a small positive signal that basically tells it, good job and do that again. Google DeepMind got some pretty impressive results when they used reinforcement learning to teach virtual AI systems to walk, jump, and even duck under obstacles. It looks kind of silly, but works pretty well. Other researchers have even helped real-life robots learn to walk. Seeing the end result is pretty fun and can help us understand the goals of reinforcement learning. But to really understand how reinforcement learning works, we have to learn new language to talk about these AI and what they're doing. Similar to previous episodes, we have an AI, or agent, that is our loyal subject that's going to learn. An agent makes predictions, or performs actions, like moving a tiny bit forward or picking the next best move in a game. And it performs actions based on its current inputs, which we call the states. In supervised learning, after each action, we would have a training label that tells our AI whether it did the right thing or not. We can't do that with reinforcement learning because we don't know what the right thing actually is until it's completely done with the task. This difference actually highlights one of the hardest parts of reinforcement learning, called credit assignment. It's hard to know which actions helped us get to the reward and should get the credit, and which actions slow down our AI when we don't pause to think after every action. So the agent ends up interacting with its environment for a while, whether that's a game board, a virtual maze, or a real-life kitchen. And the agent takes many actions until it gets a reward, which we give out when it wins a game or gets that cookie jar from that really tall shelf. Then every time the agent wins or succeeds at its task, we look back on the actions it took and slowly figure out what game states were helpful and which ones weren't. During this reflection, we're assigning value to those different game states and deciding on a policy for which actions work best. We need values and policies to get anything done in reinforcement learning. Let's say I see some food in the kitchen. A box, a small bag, and a plate with a donut. So my brain can assign each of these a value, a numerical yumminess value. The box probably has 6 donuts in it. The bag probably has 2. And the plate just has 1. So the values I assign are 6, 2, and 1. Now that I've assigned each of them a value, I can decide on a policy to plan what action to take. The simplest policy is just to go to the highest value, that box of possibly 6 donuts. But I can't see inside of it, and it could be a box of bagels. So it's high risk, high reward. Another policy could be low reward, but low risk, going with the plate with one guaranteed delicious donut. Personally, though, I'd pick a middle-grown policy and go for the bag, because I have a better chance of guessing that there are donuts inside a bag than the box, and a value of one donut just isn't enough. That's a lot of vocab. So let's see these concepts in action. Our example is going to focus on a mathematical framework that could be used with different underlying machine learning techniques. Let's say John-Green-bot wants to go to the charging station to recharge his batteries. In this example, John-Green-bot is a brand new agent, and the room is the environment he needs to learn about. From where he is now in the room, he has four possible actions, move up, down, left, or right. And his state is a couple of different inputs, where he is, where he came from, and what he sees. For this example, we'll assume John-Green-bot can see the whole room. So when he moves up, or any direction, his state changes. But he doesn't yet know if moving up was a good idea, because he hasn't reached the goal. So go on, John-Green-bot, explore. He found the battery! So he got a reward, that little plus one. Now we can look back at the path he took and give all the cells he walked through a value. Specifically, a higher value for those near the goal, and a lower for those further away. These higher and lower values help with the trial and error of reinforcement learning, and they give our agent more information about better actions to take when he tries again. So if we put John-Green-bot back at the start, he'll want to decide on a policy that maximizes reward. Since he already knows a path to the battery, he'll walk along that path, and he's guaranteed another plus one. But that's too easy, and kind of boring if John-Green-bot just takes the same long winding path every time. So another important concept in reinforcement learning is the tradeoff between exploitation and exploration. Now that John-Green-bot knows one way to get the battery, he could just exploit his knowledge by always taking the same ten actions. It's not a terrible idea. He knows he won't get lost, and he'll definitely get a reward. But this ten-action path is also pretty inefficient. There are probably more efficient paths out there. So exploitation may not be the best strategy. It's usually worth trying lots of different actions to see what happens, which is a strategy called exploration. Every new path that John-Green-bot takes will give him a bit more data about the best ways to get a reward. So let's let John-Green-bot explore for a hundred actions, and after he completes a path, we'll update the values of the cells he's been to. Now we can look at these new values. During exploration, John-Green-bot found a shortcut, so he knows a path that only takes four actions to get to the goal. This means our new policy, which always chooses the best value for the next action, will take John-Green-bot down this faster path to the target. That's much better than before, but we paid a cost. Because during those 100 actions of exploration, he took some paths that were even more inefficient than the first ten-action path, and only got a total of 6 points. If John-Green-bot had just exploited his knowledge of that first path for those 100 actions, he could have made it to the battery ten times and gotten ten points. So you could say the exploration was a waste of time. But if we start a new competition between the new John-Green-bot, who knows a four-action path, and his younger, more foolish self, who knows a ten-action path, over a hundred actions, the new John-Green-bot will be able to get 25 points because his path is much faster. His reinforcement learning helped. So should we explore more to try and find an even better path, or should we just use exploitation right away to collect more points? In many reinforcement learning problems, we need a balance of exploration and exploitation, and people are actively researching this tradeoff. These kinds of problems can get even more complicated if we add different rewards, like a plus one battery and a plus three bigger battery. Or there could even be negative rewards that John-Green-bot needs to learn to avoid, like this black hole. If we let John-Green-bot explore this new environment using reinforcement learning, sometimes he falls into the black hole. So the cells will end up having different values than the earlier environment, and there could be a different best policy. Plus, the whole environment can change in many of these problems. If we have an AI in our car helping us drive home, the same road will have different people, bicycles, cars, and black holes on it every day. There might even be construction that completely reroutes us. This is where reinforcement learning problems get even more fun, but much harder. When John-Green-bot was learning how to navigate on that small grid, cells closer to the battery had higher values than those further away. But for many problems, we want to use a value function to think about what we've done so far, and decide on the next move using math. For example, in this situation where an AI is helping us drive home, if we're optimizing safety and we see the brake lights of the car in front of us, it's probably time to slow down. But if we saw donuts in the street, we would want to stop. So reinforcement learning is a powerful tool that's been around for decades. But a lot of these problems need a ton of data and a ton of time to solve. There have been really impressive results recently thanks to deep reinforcement learning on large-scale computing. These systems can explore massive environments in a huge number of states, leading to results like AIs learning to play games. At the core of a lot of these problems are discrete symbols, like a command for forward or the squares on a game board. So how to reason and plan in these spaces is a key part of AI. Next week, we'll dive into symbolic AI and how it's a powerful tool for systems we use every day. See you then. Crash Course AI is produced in association with PBS Digital Studios. If you want to help keep Crash Course free for everyone, forever, you can join our community on Patreon. And if you want to learn about other approaches to control robot behavior, check out this video from Crash Course Computer Science."}
+{
+    "chunks": [
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 0.0,
+            "end": 3.92,
+            "text": " Hey, I'm Jabril, and welcome to Crash Course AI."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 3.92,
+            "end": 6.92,
+            "text": " Say I want to get a cookie from a jar that's on a tall shelf."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 6.92,
+            "end": 10.0,
+            "text": " There isn't one right way to get the cookies."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 10.0,
+            "end": 15.84,
+            "text": " Maybe I find a ladder, or use a lasso, or build a complicated system of pulleys."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 15.84,
+            "end": 19.38,
+            "text": " These could all be brilliant or terrible ideas."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 19.38,
+            "end": 24.28,
+            "text": " But if something works, I get the sweet taste of victory, and I learn that doing the same"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 24.28,
+            "end": 26.8,
+            "text": " thing could get me another cookie in the future."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 26.8,
+            "end": 31.28,
+            "text": " We learn lots of things by trial and error, and this kind of learning by doing to achieve"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 31.28,
+            "end": 35.120000000000005,
+            "text": " complicated goals is called reinforcement learning."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 35.120000000000005,
+            "end": 44.28,
+            "text": " INTRO"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 44.28,
+            "end": 48.96,
+            "text": " So far, we've talked about two types of learning in Crash Course AI."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 48.96,
+            "end": 53.519999999999996,
+            "text": " Supervised learning, where a teacher gives an AI answers to learn from, and unsupervised"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 53.52,
+            "end": 57.400000000000006,
+            "text": " learning, where an AI tries to find patterns in the world."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 57.400000000000006,
+            "end": 61.32,
+            "text": " Reinforcement learning is particularly useful for situations where we want to train AIs"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 61.32,
+            "end": 64.84,
+            "text": " to have certain skills we don't fully understand ourselves."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 64.84,
+            "end": 69.64,
+            "text": " For example, I'm pretty good at walking, but trying to explain the process of walking"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 69.64,
+            "end": 71.96000000000001,
+            "text": " is kind of difficult."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 71.96000000000001,
+            "end": 76.12,
+            "text": " What angle should your femur be relative to your foot, and should you move it with the"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 76.12,
+            "end": 80.12,
+            "text": " average angular velocity of\u2026 yeah, never mind."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 80.12,
+            "end": 81.48,
+            "text": " It's really difficult."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 81.48,
+            "end": 86.60000000000001,
+            "text": " With reinforcement learning, we can train AIs to perform complicated tasks."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 86.60000000000001,
+            "end": 91.36,
+            "text": " But unlike other techniques, we only have to tell them at the very end of the task if"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 91.36,
+            "end": 95.44,
+            "text": " they succeeded, and then ask them to tell us how well they did."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 95.44,
+            "end": 100.80000000000001,
+            "text": " We're going to focus on this general case, but sometimes this feedback could come earlier."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 100.80000000000001,
+            "end": 105.96000000000001,
+            "text": " So if we want an AI to learn to walk, we give them a reward if they're both standing up"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 105.96000000000001,
+            "end": 110.96000000000001,
+            "text": " and moving forward, and then figure out what steps they took to get to that point."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 110.96,
+            "end": 116.08,
+            "text": " The longer the AI stands up and moves forward, the longer it's walking, and the more reward"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 116.08,
+            "end": 117.19999999999999,
+            "text": " it gets."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 117.19999999999999,
+            "end": 122.82,
+            "text": " So you can kind of see how the key to reinforcement learning is just trial and error over and"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 122.82,
+            "end": 123.82,
+            "text": " over again."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 123.82,
+            "end": 128.54,
+            "text": " For humans, a reward might be a cookie or the joy of winning a board game."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 128.54,
+            "end": 134.07999999999998,
+            "text": " But for an AI system, a reward is just a small positive signal that basically tells it, good"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 134.07999999999998,
+            "end": 136.2,
+            "text": " job and do that again."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 136.2,
+            "end": 140.4,
+            "text": " Google DeepMind got some pretty impressive results when they used reinforcement learning"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 140.4,
+            "end": 146.20000000000002,
+            "text": " to teach virtual AI systems to walk, jump, and even duck under obstacles."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 146.20000000000002,
+            "end": 150.18,
+            "text": " It looks kind of silly, but works pretty well."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 150.18,
+            "end": 153.64000000000001,
+            "text": " Other researchers have even helped real-life robots learn to walk."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 153.64000000000001,
+            "end": 158.36,
+            "text": " Seeing the end result is pretty fun and can help us understand the goals of reinforcement"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 158.36,
+            "end": 159.36,
+            "text": " learning."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 159.36,
+            "end": 163.04000000000002,
+            "text": " But to really understand how reinforcement learning works, we have to learn new language"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 163.04000000000002,
+            "end": 165.76,
+            "text": " to talk about these AI and what they're doing."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 165.84,
+            "end": 171.44,
+            "text": " Similar to previous episodes, we have an AI, or agent, that is our loyal subject that's"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 171.44,
+            "end": 172.44,
+            "text": " going to learn."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 172.44,
+            "end": 178.26,
+            "text": " An agent makes predictions, or performs actions, like moving a tiny bit forward or picking"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 178.26,
+            "end": 180.79999999999998,
+            "text": " the next best move in a game."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 180.79999999999998,
+            "end": 186.12,
+            "text": " And it performs actions based on its current inputs, which we call the states."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 186.12,
+            "end": 189.98,
+            "text": " In supervised learning, after each action, we would have a training label that tells"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 189.98,
+            "end": 192.66,
+            "text": " our AI whether it did the right thing or not."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 192.66,
+            "end": 197.02,
+            "text": " We can't do that with reinforcement learning because we don't know what the right thing"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 197.02,
+            "end": 200.54,
+            "text": " actually is until it's completely done with the task."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 200.54,
+            "end": 204.9,
+            "text": " This difference actually highlights one of the hardest parts of reinforcement learning,"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 204.9,
+            "end": 206.85999999999999,
+            "text": " called credit assignment."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 206.85999999999999,
+            "end": 212.5,
+            "text": " It's hard to know which actions helped us get to the reward and should get the credit,"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 212.5,
+            "end": 217.06,
+            "text": " and which actions slow down our AI when we don't pause to think after every action."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 217.06,
+            "end": 220.85999999999999,
+            "text": " So the agent ends up interacting with its environment for a while, whether that's"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 220.86,
+            "end": 224.86,
+            "text": " a game board, a virtual maze, or a real-life kitchen."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 224.86,
+            "end": 229.94000000000003,
+            "text": " And the agent takes many actions until it gets a reward, which we give out when it wins"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 229.94000000000003,
+            "end": 233.98000000000002,
+            "text": " a game or gets that cookie jar from that really tall shelf."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 233.98000000000002,
+            "end": 239.18,
+            "text": " Then every time the agent wins or succeeds at its task, we look back on the actions it"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 239.18,
+            "end": 244.14000000000001,
+            "text": " took and slowly figure out what game states were helpful and which ones weren't."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 244.14000000000001,
+            "end": 248.14000000000001,
+            "text": " During this reflection, we're assigning value to those different game states and deciding"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 248.17999999999998,
+            "end": 251.38,
+            "text": " on a policy for which actions work best."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 251.38,
+            "end": 255.45999999999998,
+            "text": " We need values and policies to get anything done in reinforcement learning."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 255.45999999999998,
+            "end": 258.3,
+            "text": " Let's say I see some food in the kitchen."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 258.3,
+            "end": 262.08,
+            "text": " A box, a small bag, and a plate with a donut."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 262.08,
+            "end": 267.41999999999996,
+            "text": " So my brain can assign each of these a value, a numerical yumminess value."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 267.41999999999996,
+            "end": 270.52,
+            "text": " The box probably has 6 donuts in it."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 270.52,
+            "end": 272.74,
+            "text": " The bag probably has 2."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 272.74,
+            "end": 274.2,
+            "text": " And the plate just has 1."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 274.2,
+            "end": 277.34,
+            "text": " So the values I assign are 6, 2, and 1."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 277.34,
+            "end": 282.17999999999995,
+            "text": " Now that I've assigned each of them a value, I can decide on a policy to plan what action"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 282.17999999999995,
+            "end": 283.17999999999995,
+            "text": " to take."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 283.17999999999995,
+            "end": 288.65999999999997,
+            "text": " The simplest policy is just to go to the highest value, that box of possibly 6 donuts."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 288.65999999999997,
+            "end": 293.09999999999997,
+            "text": " But I can't see inside of it, and it could be a box of bagels."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 293.09999999999997,
+            "end": 295.28,
+            "text": " So it's high risk, high reward."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 295.28,
+            "end": 300.9,
+            "text": " Another policy could be low reward, but low risk, going with the plate with one guaranteed"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 300.9,
+            "end": 302.17999999999995,
+            "text": " delicious donut."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 302.17999999999995,
+            "end": 306.5,
+            "text": " Personally, though, I'd pick a middle-grown policy and go for the bag, because I have"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 306.5,
+            "end": 311.5,
+            "text": " a better chance of guessing that there are donuts inside a bag than the box, and a value"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 311.5,
+            "end": 313.94,
+            "text": " of one donut just isn't enough."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 313.94,
+            "end": 315.86,
+            "text": " That's a lot of vocab."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 315.86,
+            "end": 318.34,
+            "text": " So let's see these concepts in action."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 318.34,
+            "end": 322.28,
+            "text": " Our example is going to focus on a mathematical framework that could be used with different"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 322.28,
+            "end": 323.94,
+            "text": " underlying machine learning techniques."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 323.94,
+            "end": 328.86,
+            "text": " Let's say John-Green-bot wants to go to the charging station to recharge his batteries."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 328.86,
+            "end": 333.66,
+            "text": " In this example, John-Green-bot is a brand new agent, and the room is the environment"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 333.66,
+            "end": 335.0,
+            "text": " he needs to learn about."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 335.0,
+            "end": 340.6,
+            "text": " From where he is now in the room, he has four possible actions, move up, down, left, or"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 340.6,
+            "end": 341.6,
+            "text": " right."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 341.6,
+            "end": 347.0,
+            "text": " And his state is a couple of different inputs, where he is, where he came from, and what"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 347.0,
+            "end": 348.08,
+            "text": " he sees."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 348.08,
+            "end": 351.88,
+            "text": " For this example, we'll assume John-Green-bot can see the whole room."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 351.88,
+            "end": 356.72,
+            "text": " So when he moves up, or any direction, his state changes."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 356.72,
+            "end": 361.48,
+            "text": " But he doesn't yet know if moving up was a good idea, because he hasn't reached the"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 361.48,
+            "end": 362.48,
+            "text": " goal."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 362.48,
+            "end": 365.84000000000003,
+            "text": " So go on, John-Green-bot, explore."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 365.84000000000003,
+            "end": 375.16,
+            "text": " He found the battery!"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 375.16,
+            "end": 378.88,
+            "text": " So he got a reward, that little plus one."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 378.88,
+            "end": 383.96000000000004,
+            "text": " Now we can look back at the path he took and give all the cells he walked through a value."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 383.96000000000004,
+            "end": 389.04,
+            "text": " Specifically, a higher value for those near the goal, and a lower for those further away."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 389.04,
+            "end": 393.68,
+            "text": " These higher and lower values help with the trial and error of reinforcement learning,"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 393.68,
+            "end": 398.04,
+            "text": " and they give our agent more information about better actions to take when he tries again."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 398.04,
+            "end": 403.52000000000004,
+            "text": " So if we put John-Green-bot back at the start, he'll want to decide on a policy that maximizes"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 403.52000000000004,
+            "end": 404.52000000000004,
+            "text": " reward."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 404.52000000000004,
+            "end": 409.88,
+            "text": " Since he already knows a path to the battery, he'll walk along that path, and he's guaranteed"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 409.88,
+            "end": 411.68,
+            "text": " another plus one."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 411.68,
+            "end": 417.08000000000004,
+            "text": " But that's too easy, and kind of boring if John-Green-bot just takes the same long"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 417.08000000000004,
+            "end": 418.96000000000004,
+            "text": " winding path every time."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 418.96,
+            "end": 424.0,
+            "text": " So another important concept in reinforcement learning is the tradeoff between exploitation"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 424.0,
+            "end": 425.44,
+            "text": " and exploration."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 425.44,
+            "end": 430.2,
+            "text": " Now that John-Green-bot knows one way to get the battery, he could just exploit his knowledge"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 430.2,
+            "end": 433.03999999999996,
+            "text": " by always taking the same ten actions."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 433.03999999999996,
+            "end": 435.71999999999997,
+            "text": " It's not a terrible idea."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 435.71999999999997,
+            "end": 439.15999999999997,
+            "text": " He knows he won't get lost, and he'll definitely get a reward."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 439.15999999999997,
+            "end": 443.59999999999997,
+            "text": " But this ten-action path is also pretty inefficient."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 443.59999999999997,
+            "end": 446.15999999999997,
+            "text": " There are probably more efficient paths out there."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 446.16,
+            "end": 449.52000000000004,
+            "text": " So exploitation may not be the best strategy."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 449.52000000000004,
+            "end": 454.48,
+            "text": " It's usually worth trying lots of different actions to see what happens, which is a strategy"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 454.48,
+            "end": 456.88000000000005,
+            "text": " called exploration."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 456.88000000000005,
+            "end": 461.38000000000005,
+            "text": " Every new path that John-Green-bot takes will give him a bit more data about the best ways"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 461.38000000000005,
+            "end": 462.64000000000004,
+            "text": " to get a reward."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 462.64000000000004,
+            "end": 467.18,
+            "text": " So let's let John-Green-bot explore for a hundred actions, and after he completes"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 467.18,
+            "end": 470.68,
+            "text": " a path, we'll update the values of the cells he's been to."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 470.68,
+            "end": 473.40000000000003,
+            "text": " Now we can look at these new values."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 473.4,
+            "end": 478.15999999999997,
+            "text": " During exploration, John-Green-bot found a shortcut, so he knows a path that only takes"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 478.15999999999997,
+            "end": 480.4,
+            "text": " four actions to get to the goal."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 480.4,
+            "end": 485.52,
+            "text": " This means our new policy, which always chooses the best value for the next action, will take"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 485.52,
+            "end": 488.64,
+            "text": " John-Green-bot down this faster path to the target."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 488.64,
+            "end": 492.76,
+            "text": " That's much better than before, but we paid a cost."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 492.76,
+            "end": 497.47999999999996,
+            "text": " Because during those 100 actions of exploration, he took some paths that were even more inefficient"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 497.47999999999996,
+            "end": 502.21999999999997,
+            "text": " than the first ten-action path, and only got a total of 6 points."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 502.22,
+            "end": 506.26000000000005,
+            "text": " If John-Green-bot had just exploited his knowledge of that first path for those 100"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 506.26000000000005,
+            "end": 511.18,
+            "text": " actions, he could have made it to the battery ten times and gotten ten points."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 511.18,
+            "end": 515.02,
+            "text": " So you could say the exploration was a waste of time."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 515.02,
+            "end": 518.96,
+            "text": " But if we start a new competition between the new John-Green-bot, who knows a four-action"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 518.96,
+            "end": 523.5,
+            "text": " path, and his younger, more foolish self, who knows a ten-action path, over a hundred"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 523.5,
+            "end": 528.6600000000001,
+            "text": " actions, the new John-Green-bot will be able to get 25 points because his path is much"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 528.6600000000001,
+            "end": 529.82,
+            "text": " faster."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 529.82,
+            "end": 532.0400000000001,
+            "text": " His reinforcement learning helped."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 532.04,
+            "end": 536.68,
+            "text": " So should we explore more to try and find an even better path, or should we just use"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 536.68,
+            "end": 540.16,
+            "text": " exploitation right away to collect more points?"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 540.16,
+            "end": 545.8,
+            "text": " In many reinforcement learning problems, we need a balance of exploration and exploitation,"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 545.8,
+            "end": 548.24,
+            "text": " and people are actively researching this tradeoff."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 548.24,
+            "end": 552.8,
+            "text": " These kinds of problems can get even more complicated if we add different rewards, like"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 552.8,
+            "end": 556.42,
+            "text": " a plus one battery and a plus three bigger battery."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 556.42,
+            "end": 561.52,
+            "text": " Or there could even be negative rewards that John-Green-bot needs to learn to avoid, like"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 561.52,
+            "end": 562.64,
+            "text": " this black hole."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 562.64,
+            "end": 566.92,
+            "text": " If we let John-Green-bot explore this new environment using reinforcement learning,"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 566.92,
+            "end": 569.24,
+            "text": " sometimes he falls into the black hole."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 569.24,
+            "end": 573.4399999999999,
+            "text": " So the cells will end up having different values than the earlier environment, and there"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 573.4399999999999,
+            "end": 575.0799999999999,
+            "text": " could be a different best policy."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 575.0799999999999,
+            "end": 578.8,
+            "text": " Plus, the whole environment can change in many of these problems."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 578.8,
+            "end": 583.8,
+            "text": " If we have an AI in our car helping us drive home, the same road will have different people,"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 583.8,
+            "end": 587.48,
+            "text": " bicycles, cars, and black holes on it every day."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 587.48,
+            "end": 591.12,
+            "text": " There might even be construction that completely reroutes us."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 591.12,
+            "end": 596.0,
+            "text": " This is where reinforcement learning problems get even more fun, but much harder."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 596.0,
+            "end": 600.8,
+            "text": " When John-Green-bot was learning how to navigate on that small grid, cells closer to the battery"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 600.8,
+            "end": 603.68,
+            "text": " had higher values than those further away."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 603.68,
+            "end": 608.04,
+            "text": " But for many problems, we want to use a value function to think about what we've done"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 608.04,
+            "end": 611.5600000000001,
+            "text": " so far, and decide on the next move using math."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 611.5600000000001,
+            "end": 616.04,
+            "text": " For example, in this situation where an AI is helping us drive home, if we're optimizing"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 616.04,
+            "end": 620.52,
+            "text": " safety and we see the brake lights of the car in front of us, it's probably time to"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 620.52,
+            "end": 621.84,
+            "text": " slow down."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 621.84,
+            "end": 625.3199999999999,
+            "text": " But if we saw donuts in the street, we would want to stop."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 625.3199999999999,
+            "end": 629.96,
+            "text": " So reinforcement learning is a powerful tool that's been around for decades."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 629.96,
+            "end": 634.52,
+            "text": " But a lot of these problems need a ton of data and a ton of time to solve."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 634.52,
+            "end": 638.24,
+            "text": " There have been really impressive results recently thanks to deep reinforcement learning"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 638.24,
+            "end": 640.12,
+            "text": " on large-scale computing."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 640.12,
+            "end": 645.4399999999999,
+            "text": " These systems can explore massive environments in a huge number of states, leading to results"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 645.4399999999999,
+            "end": 647.56,
+            "text": " like AIs learning to play games."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 647.5999999999999,
+            "end": 652.2399999999999,
+            "text": " At the core of a lot of these problems are discrete symbols, like a command for forward"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 652.2399999999999,
+            "end": 654.64,
+            "text": " or the squares on a game board."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 654.64,
+            "end": 659.68,
+            "text": " So how to reason and plan in these spaces is a key part of AI."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 659.68,
+            "end": 664.02,
+            "text": " Next week, we'll dive into symbolic AI and how it's a powerful tool for systems we"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 664.02,
+            "end": 666.06,
+            "text": " use every day."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 666.06,
+            "end": 667.06,
+            "text": " See you then."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 667.06,
+            "end": 671.52,
+            "text": " Crash Course AI is produced in association with PBS Digital Studios."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 671.52,
+            "end": 675.28,
+            "text": " If you want to help keep Crash Course free for everyone, forever, you can join our community"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 675.28,
+            "end": 676.28,
+            "text": " on Patreon."
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 676.6,
+            "end": 681.0,
+            "text": " And if you want to learn about other approaches to control robot behavior, check out this"
+        },
+        {
+            "number": "11",
+            "title": "Reinforcement Learning",
+            "start": 681.0,
+            "end": 683.48,
+            "text": " video from Crash Course Computer Science."
+        }
+    ],
+    "text": " Hey, I'm Jabril, and welcome to Crash Course AI. Say I want to get a cookie from a jar that's on a tall shelf. There isn't one right way to get the cookies. Maybe I find a ladder, or use a lasso, or build a complicated system of pulleys. These could all be brilliant or terrible ideas. But if something works, I get the sweet taste of victory, and I learn that doing the same thing could get me another cookie in the future. We learn lots of things by trial and error, and this kind of learning by doing to achieve complicated goals is called reinforcement learning. INTRO So far, we've talked about two types of learning in Crash Course AI. Supervised learning, where a teacher gives an AI answers to learn from, and unsupervised learning, where an AI tries to find patterns in the world. Reinforcement learning is particularly useful for situations where we want to train AIs to have certain skills we don't fully understand ourselves. For example, I'm pretty good at walking, but trying to explain the process of walking is kind of difficult. What angle should your femur be relative to your foot, and should you move it with the average angular velocity of\u2026 yeah, never mind. It's really difficult. With reinforcement learning, we can train AIs to perform complicated tasks. But unlike other techniques, we only have to tell them at the very end of the task if they succeeded, and then ask them to tell us how well they did. We're going to focus on this general case, but sometimes this feedback could come earlier. So if we want an AI to learn to walk, we give them a reward if they're both standing up and moving forward, and then figure out what steps they took to get to that point. The longer the AI stands up and moves forward, the longer it's walking, and the more reward it gets. So you can kind of see how the key to reinforcement learning is just trial and error over and over again. For humans, a reward might be a cookie or the joy of winning a board game. But for an AI system, a reward is just a small positive signal that basically tells it, good job and do that again. Google DeepMind got some pretty impressive results when they used reinforcement learning to teach virtual AI systems to walk, jump, and even duck under obstacles. It looks kind of silly, but works pretty well. Other researchers have even helped real-life robots learn to walk. Seeing the end result is pretty fun and can help us understand the goals of reinforcement learning. But to really understand how reinforcement learning works, we have to learn new language to talk about these AI and what they're doing. Similar to previous episodes, we have an AI, or agent, that is our loyal subject that's going to learn. An agent makes predictions, or performs actions, like moving a tiny bit forward or picking the next best move in a game. And it performs actions based on its current inputs, which we call the states. In supervised learning, after each action, we would have a training label that tells our AI whether it did the right thing or not. We can't do that with reinforcement learning because we don't know what the right thing actually is until it's completely done with the task. This difference actually highlights one of the hardest parts of reinforcement learning, called credit assignment. It's hard to know which actions helped us get to the reward and should get the credit, and which actions slow down our AI when we don't pause to think after every action. So the agent ends up interacting with its environment for a while, whether that's a game board, a virtual maze, or a real-life kitchen. And the agent takes many actions until it gets a reward, which we give out when it wins a game or gets that cookie jar from that really tall shelf. Then every time the agent wins or succeeds at its task, we look back on the actions it took and slowly figure out what game states were helpful and which ones weren't. During this reflection, we're assigning value to those different game states and deciding on a policy for which actions work best. We need values and policies to get anything done in reinforcement learning. Let's say I see some food in the kitchen. A box, a small bag, and a plate with a donut. So my brain can assign each of these a value, a numerical yumminess value. The box probably has 6 donuts in it. The bag probably has 2. And the plate just has 1. So the values I assign are 6, 2, and 1. Now that I've assigned each of them a value, I can decide on a policy to plan what action to take. The simplest policy is just to go to the highest value, that box of possibly 6 donuts. But I can't see inside of it, and it could be a box of bagels. So it's high risk, high reward. Another policy could be low reward, but low risk, going with the plate with one guaranteed delicious donut. Personally, though, I'd pick a middle-grown policy and go for the bag, because I have a better chance of guessing that there are donuts inside a bag than the box, and a value of one donut just isn't enough. That's a lot of vocab. So let's see these concepts in action. Our example is going to focus on a mathematical framework that could be used with different underlying machine learning techniques. Let's say John-Green-bot wants to go to the charging station to recharge his batteries. In this example, John-Green-bot is a brand new agent, and the room is the environment he needs to learn about. From where he is now in the room, he has four possible actions, move up, down, left, or right. And his state is a couple of different inputs, where he is, where he came from, and what he sees. For this example, we'll assume John-Green-bot can see the whole room. So when he moves up, or any direction, his state changes. But he doesn't yet know if moving up was a good idea, because he hasn't reached the goal. So go on, John-Green-bot, explore. He found the battery! So he got a reward, that little plus one. Now we can look back at the path he took and give all the cells he walked through a value. Specifically, a higher value for those near the goal, and a lower for those further away. These higher and lower values help with the trial and error of reinforcement learning, and they give our agent more information about better actions to take when he tries again. So if we put John-Green-bot back at the start, he'll want to decide on a policy that maximizes reward. Since he already knows a path to the battery, he'll walk along that path, and he's guaranteed another plus one. But that's too easy, and kind of boring if John-Green-bot just takes the same long winding path every time. So another important concept in reinforcement learning is the tradeoff between exploitation and exploration. Now that John-Green-bot knows one way to get the battery, he could just exploit his knowledge by always taking the same ten actions. It's not a terrible idea. He knows he won't get lost, and he'll definitely get a reward. But this ten-action path is also pretty inefficient. There are probably more efficient paths out there. So exploitation may not be the best strategy. It's usually worth trying lots of different actions to see what happens, which is a strategy called exploration. Every new path that John-Green-bot takes will give him a bit more data about the best ways to get a reward. So let's let John-Green-bot explore for a hundred actions, and after he completes a path, we'll update the values of the cells he's been to. Now we can look at these new values. During exploration, John-Green-bot found a shortcut, so he knows a path that only takes four actions to get to the goal. This means our new policy, which always chooses the best value for the next action, will take John-Green-bot down this faster path to the target. That's much better than before, but we paid a cost. Because during those 100 actions of exploration, he took some paths that were even more inefficient than the first ten-action path, and only got a total of 6 points. If John-Green-bot had just exploited his knowledge of that first path for those 100 actions, he could have made it to the battery ten times and gotten ten points. So you could say the exploration was a waste of time. But if we start a new competition between the new John-Green-bot, who knows a four-action path, and his younger, more foolish self, who knows a ten-action path, over a hundred actions, the new John-Green-bot will be able to get 25 points because his path is much faster. His reinforcement learning helped. So should we explore more to try and find an even better path, or should we just use exploitation right away to collect more points? In many reinforcement learning problems, we need a balance of exploration and exploitation, and people are actively researching this tradeoff. These kinds of problems can get even more complicated if we add different rewards, like a plus one battery and a plus three bigger battery. Or there could even be negative rewards that John-Green-bot needs to learn to avoid, like this black hole. If we let John-Green-bot explore this new environment using reinforcement learning, sometimes he falls into the black hole. So the cells will end up having different values than the earlier environment, and there could be a different best policy. Plus, the whole environment can change in many of these problems. If we have an AI in our car helping us drive home, the same road will have different people, bicycles, cars, and black holes on it every day. There might even be construction that completely reroutes us. This is where reinforcement learning problems get even more fun, but much harder. When John-Green-bot was learning how to navigate on that small grid, cells closer to the battery had higher values than those further away. But for many problems, we want to use a value function to think about what we've done so far, and decide on the next move using math. For example, in this situation where an AI is helping us drive home, if we're optimizing safety and we see the brake lights of the car in front of us, it's probably time to slow down. But if we saw donuts in the street, we would want to stop. So reinforcement learning is a powerful tool that's been around for decades. But a lot of these problems need a ton of data and a ton of time to solve. There have been really impressive results recently thanks to deep reinforcement learning on large-scale computing. These systems can explore massive environments in a huge number of states, leading to results like AIs learning to play games. At the core of a lot of these problems are discrete symbols, like a command for forward or the squares on a game board. So how to reason and plan in these spaces is a key part of AI. Next week, we'll dive into symbolic AI and how it's a powerful tool for systems we use every day. See you then. Crash Course AI is produced in association with PBS Digital Studios. If you want to help keep Crash Course free for everyone, forever, you can join our community on Patreon. And if you want to learn about other approaches to control robot behavior, check out this video from Crash Course Computer Science."
+}

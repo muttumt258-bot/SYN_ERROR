@@ -64,7 +64,7 @@ def video(number):
     filename = VIDEO_MAP.get(number)
     if not filename:
         return jsonify(error="video not found"), 404
-    return send_from_directory("videos", filename, conditional=True)
+    return send_from_directory("videos", filename)
 
 def fmt(sec):
     sec = int(sec)
@@ -85,7 +85,7 @@ def explain():
     chunks["end"] = chunks["end"].apply(fmt)
     chunks_json = chunks[["title", "number", "start", "end", "text"]].to_json(orient="records")
 
-    prompt = f'''I am teaching a course. Here are video subtitle chunks (times are mm:ss):
+    prompt = f'''I am teaching artificial intelligence course. Here are video subtitle chunks (times are mm:ss):
 
 {chunks_json}
 ---------------------------------
@@ -99,10 +99,10 @@ Don't mention the data format. If the question is unrelated to the course, say y
             "model": "gpt-oss:20b",
             "prompt": prompt,
             "stream": False,
-        })       
+            "keep_alive":"30m",
+        })      
     except requests.RequestException as e:
         return jsonify(error=f"LLM service failed: {e}"), 502
-
     return jsonify(answer=r.json()["response"])
 
 if __name__ == "__main__":
